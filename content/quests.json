@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Flash Step Training",
+    "section": "NPC quests",
+    "giver": "Yuki",
+    "todo": "Speak to Yuki to start it, then finish the training.",
+    "needs": "40 AGL",
+    "reward": "Flash Step"
+  },
+  {
+    "name": "Flip's quest",
+    "section": "NPC quests",
+    "giver": "Flip",
+    "todo": "Meditate on the highest mountain.",
+    "needs": "",
+    "reward": "Meditating raises your healing rate"
+  },
+  {
+    "name": "Grimbold's quest",
+    "section": "NPC quests",
+    "giver": "Grimbold",
+    "todo": "Speak to Grimbold and finish his quest.",
+    "needs": "",
+    "reward": "He can enhance and reroll the pips on your items and weapons"
+  },
+  {
+    "name": "Ascension",
+    "section": "NPC quests",
+    "giver": "Ascension Sage",
+    "todo": "Finish his three quests.",
+    "needs": "",
+    "reward": "Raises your max level to 50"
+  },
+  {
+    "name": "Ashura's Trial",
+    "section": "Class trials",
+    "giver": "Lion Katsura",
+    "todo": "Defeat Lion Katsura's disciple solo, then grip a Striker within 5 levels of you.",
+    "needs": "Level 15, 1,000 Fist XP, -40 Reputation",
+    "reward": "[Ashura](#class-ashura) class"
+  },
+  {
+    "name": "Sadistic Testament",
+    "section": "Class trials",
+    "giver": "Nakira Oto",
+    "todo": "Awaken Nen and bring her a Life Blessing and a Broken Scarlet Blade. She then asks for 5 grips.",
+    "needs": "Level 15, 1,000 Medium XP, -40 Reputation",
+    "reward": "[Arc Singer](#class-arc-singer) class"
+  },
+  {
+    "name": "The Saint's Vow",
+    "section": "Class trials",
+    "giver": "Kensei Muneharu",
+    "todo": "Slay 15 outlaws or evil players with a sword.",
+    "needs": "",
+    "reward": "[Sword Saint](#class-sword-saint) class"
+  },
+  {
+    "name": "Cloudstrider trial",
+    "section": "Class trials",
+    "giver": "Rogue NPC",
+    "todo": "Beat your own shadow.",
+    "needs": "Level 15, 1,000 Light XP, +40 Reputation",
+    "reward": "[Cloudstrider](#class-cloudstrider) class"
+  },
+  {
+    "name": "Wandering Nen Master",
+    "section": "Nen",
+    "giver": "Wandering Nen Master",
+    "todo": "Finish his 5-step quest, which ends with 30 minutes of meditation on Campfire Hill. He has a 10% chance to appear.",
+    "needs": "",
+    "reward": "Unlocks Nen"
+  },
+  {
+    "name": "Duo Nen Awakening",
+    "section": "Nen",
+    "giver": "Another player",
+    "todo": "Party up with someone who has Nen and the Aura Baptism quest, then beat a series of minigames (better than 50%).",
+    "needs": "Level 15, a base class, and a faction (Hunter or Assassin)",
+    "reward": "Unlocks Nen"
+  },
+  {
+    "name": "Ren & Zetsu Trials",
+    "section": "Nen",
+    "giver": "",
+    "todo": "Take and deal 500 damage with Ten on. Crouch-walk with Ten on and land 50 perfect dodges.",
+    "needs": "Ten 25%",
+    "reward": "Ren and Zetsu"
+  },
+  {
+    "name": "Gyo Trial",
+    "section": "Nen",
+    "giver": "Yuna (snow village)",
+    "todo": "Find her lost amulet in the spider cave. It only shows up close with Ten on, so follow the hot/cold hints. Also parry 150 times with Ten on.",
+    "needs": "Ten 40%, Ren 40%",
+    "reward": "Gyo"
+  },
+  {
+    "name": "Shu Trial",
+    "section": "Nen",
+    "giver": "Grimbold",
+    "todo": "Speak to Grimbold the Blacksmith.",
+    "needs": "Ten 50%, a real weapon equipped",
+    "reward": "Shu"
+  },
+  {
+    "name": "Ken Trial",
+    "section": "Nen",
+    "giver": "Brother Tam (snowy mountain)",
+    "todo": "Speak to Brother Tam on the snowy mountain.",
+    "needs": "Ten 60%, Ren 60%",
+    "reward": "Ken"
+  },
+  {
+    "name": "Ko Trial",
+    "section": "Nen",
+    "giver": "Striker Trainer",
+    "todo": "Speak to the Striker Trainer.",
+    "needs": "Ren 65%, Gyo 50%",
+    "reward": "Ko"
+  },
+  {
+    "name": "En Trial",
+    "section": "Nen",
+    "giver": "Azumi Netero (hidden)",
+    "todo": "He only reveals himself to those who use Ren near him.",
+    "needs": "Ten 75%, Ren 75%",
+    "reward": "En"
+  },
+  {
+    "name": "Hunter Exam",
+    "section": "Factions",
+    "giver": "Exam Registrar",
+    "todo": "Pass all 6 stages. [Full breakdown](#x-factions-w-i-p~hunter)",
+    "needs": "Level 15, a base class",
+    "reward": "Hunter License, 5,000 Jenny, 2,500 EXP, +15 Reputation"
+  },
+  {
+    "name": "Joining the Assassins",
+    "section": "Factions",
+    "giver": "Assassin Bodyguard",
+    "todo": "Complete 2 bounties, grip 10 people, win 5 invasions and lose 10 Omen while doing it. [Full breakdown](#x-factions-w-i-p~assassin)",
+    "needs": "Civilian",
+    "reward": "Assassin faction"
+  }
+]

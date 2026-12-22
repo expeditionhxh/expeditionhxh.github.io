@@ -1,0 +1,117 @@
+[
+  {
+    "name": "Snow Pig",
+    "type": "Beast",
+    "threat": 1,
+    "found": "Snow Island plains",
+    "drops": [
+      "Pig Leg",
+      "Pig Snout"
+    ],
+    "notes": "Huge, shaggy pigs that root through the snow on the Snow Island plains. The villagers raise their fences high for a reason: an angry pig charges first and asks questions never.",
+    "habits": "Backs up and paws the ground before it charges - that's your cue to dodge. Slaps up close, and flees when badly hurt.",
+    "image": "/images/uploads/mob-snow-pig.webp"
+  },
+  {
+    "name": "Dire Wolf",
+    "type": "Beast",
+    "threat": 2,
+    "found": "Snow Island",
+    "drops": [
+      "Wolf Fang",
+      "Wolf Hide"
+    ],
+    "notes": "Grey wolves of the northern snow that hunt in packs of three. Alone, a Dire Wolf is little trouble. A pack is another matter entirely.",
+    "habits": "The pack circles its prey while one or two wolves dart in to bite, then they swap. Watch your back, not just the wolf in front of you.",
+    "image": "/images/uploads/mob-dire-wolf.webp"
+  },
+  {
+    "name": "Alpha Dire Wolf",
+    "type": "Rare Beast",
+    "threat": 4,
+    "found": "Snow Island (rare)",
+    "drops": [
+      "Alpha Pelt",
+      "Wolf Fang",
+      "Wolf Hide"
+    ],
+    "notes": "Once in a while a pack is led by an Alpha: twice the size, dark as pitch, with red eyes. Its howl calls the whole pack down on you.",
+    "habits": "Holds back while its pack wears you down, then lunges with a crushing slam. Kill it and the rest of the pack goes into a frenzy.",
+    "image": "/images/uploads/mob-alpha-dire-wolf.webp"
+  },
+  {
+    "name": "Bear",
+    "type": "Beast",
+    "threat": 2,
+    "found": "Whale Island",
+    "drops": [
+      "Bear Claw",
+      "Bear Pelt"
+    ],
+    "notes": "Territorial bears that raid the farms when food runs short. Thick fur, thicker skull.",
+    "habits": "Hits very hard and slams the ground with its heavy attack. Don't trade blows - dodge the slam and punish it.",
+    "image": "/images/uploads/mob-bear.webp"
+  },
+  {
+    "name": "Spider",
+    "type": "Insect",
+    "threat": 1,
+    "found": "Whale Island, Yomori Marsh, Snow Island cave",
+    "drops": [
+      "Spider Leg",
+      "Spider Silk"
+    ],
+    "notes": "Dog-sized spiders that skitter out of the undergrowth. Herbalists prize their legs for medicine.",
+    "habits": "Fast, nimble biters. About one bite in four is venomous and poisons you.",
+    "image": "/images/uploads/mob-spider.webp"
+  },
+  {
+    "name": "Desert Scorpion",
+    "type": "Insect",
+    "threat": 2,
+    "found": "Aurel Island",
+    "drops": [
+      "Scorpion Stinger",
+      "Scorpion Carapace"
+    ],
+    "notes": "Sun-bleached scorpions that have claimed the ruins of Aurel Island.",
+    "habits": "Small and quick to close the gap. Doctors pay well for their stingers.",
+    "image": "/images/uploads/mob-desert-scorpion.webp"
+  },
+  {
+    "name": "Swamp Fish",
+    "type": "Aquatic",
+    "threat": 3,
+    "found": "Yomori Marsh",
+    "drops": [
+      "Fish Scale",
+      "Swamp Fin"
+    ],
+    "notes": "Walking fish of the marsh that drag nets - and fishermen - under the water.",
+    "habits": "Lurks near the water. Tough, and hits harder than it looks.",
+    "image": "/images/uploads/mob-swamp-fish.webp"
+  },
+  {
+    "name": "Kiriko",
+    "type": "Magical Beast",
+    "threat": 4,
+    "found": "Yomori Marsh",
+    "drops": [
+      "Kiriko Feather",
+      "Kiriko Claw"
+    ],
+    "notes": "Clever shapeshifting beasts of the marsh. Some guide Hunter Exam applicants; the wild ones would rather eat them.",
+    "habits": "Strong and fast. Fight it in the open, never with your back to the water.",
+    "image": "/images/uploads/mob-kiriko.webp"
+  },
+  {
+    "name": "Bandit",
+    "type": "Outlaw",
+    "threat": 2,
+    "found": "Camps across the islands",
+    "drops": [],
+    "notes": "Outlaws who set up camp wherever the roads are quiet. Their camps move, so they're never where you left them.",
+    "habits": "They fight like any swordsman: they block, parry and gang up. Break up the group before it surrounds you.",
+    "image": "/images/uploads/mob-bandit.webp"
+  }
+]
