@@ -66,6 +66,20 @@
     "image": "/images/uploads/mob-spider.webp"
   },
   {
+    "name": "Giant Spider",
+    "type": "Boss",
+    "threat": 5,
+    "found": "Snow Island cave",
+    "drops": [
+      "Venom Sac",
+      "Spider Leg",
+      "Spider Silk"
+    ],
+    "notes": "The broodmother of the Snow Island cave. Trappers who go looking for her don't come back.",
+    "habits": "Almost every bite poisons. Her heavy attack is a ground-splitting slam. Bring something for the poison.",
+    "image": "/images/uploads/mob-giant-spider.webp"
+  },
+  {
     "name": "Desert Scorpion",
     "type": "Insect",
     "threat": 2,
