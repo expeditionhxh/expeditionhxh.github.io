@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Metal Tonfa",
+    "rarity": "Common",
+    "type": "Blunt",
+    "damage": 5,
+    "hitSpeed": "0.24s",
+    "posture": 34,
+    "critical": "x1.5",
+    "value": 500,
+    "image": "/images/uploads/weapon-metal-tonfa.webp"
+  }
+]
