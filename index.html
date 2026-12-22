@@ -88,9 +88,16 @@ td.name{font-weight:600;white-space:nowrap}
 .r{font-weight:600}.r-Common{color:var(--common)}.r-Rare{color:var(--rare)}.r-Legendary{color:var(--legendary)}.r-Exotic{color:var(--exotic)}.r-Apex{color:var(--apex)}
 .md p{margin:.4em 0}.md h3,.md h2{border:0;margin:.8em 0 .3em;font-size:18px}
 .md img{max-width:100%}
-.pic{display:block;max-width:100%;max-height:420px;border-radius:8px;margin:.4em 0;cursor:zoom-in}
+.pic{display:block;max-width:100%;max-height:300px;border-radius:8px;margin:.4em 0;cursor:zoom-in}
 .tier{color:var(--accent,#d9b45a);margin:1.2em 0 .2em;font-size:20px}
 .clip{margin:.6em 0}.clip iframe,.clip video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6em 0}
+.move{background:#0003;border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.move .clip{margin:0 0 6px}
+.move :is(h1,h2,h3,h4,h5,p){font-size:14px;font-weight:400;line-height:1.4;margin:0 0 .3em;border:0}
+.haspic{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:16px;align-items:start}.haspic>*{grid-column:1/-1}
+.haspic>.side{grid-column:1}.haspic>.side .pic{width:100%;max-height:260px;object-fit:contain}.haspic>.main{grid-column:2}
+@media(max-width:640px){.haspic{display:block}.haspic>.side .pic{width:auto;max-height:200px}.moves{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.tierbox .pic{max-height:90px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .box h3{margin:0 0 .4em;font-size:18px}
@@ -144,6 +151,15 @@ const arr=v=>(Array.isArray(v)?v:v?[v]:[]).filter(Boolean);
 
 function parse(desc){const o={};for(const m of String(desc||'').matchAll(/^(Rarity|Category|Effect|Requires|Not with):\s*(.*)$/gm))o[m[1]]=m[2].trim();return o}
 
+// talents added by admins become normal talent cards
+function addTalents(b,ts){
+ const gearId=b.lists.find(l=>l.name==='Talents-GEAR')?.id;
+ b.lists.push({id:'cms',name:'Talents-ADMIN'});if(!gearId)b.lists.push({id:'cmsg',name:'Talents-GEAR'});
+ ts.forEach((t,i)=>{const w=String(t.belongsTo||'').trim(),k=t.kind||'Neutral',one=x=>String(x||'').replace(/\s*\n\s*/g,' ').trim();
+  const cat=k==='Path'?`Path (${Object.keys(PATHS).find(p=>key(p)===key(w))||w})`:k==='Apex'?'Path (Apex)':k==='Trade'?(w[0]||'').toUpperCase()+w.slice(1).toLowerCase():['Class','Subclass','Hatsu'].includes(k)?`${k} (${w})`:k;
+  if(arr(t.images).length&&!PIC[key(t.name)])PIC[key(t.name)]={images:arr(t.images)};
+  b.cards.push({id:'cms'+i,idList:k==='Gear'?gearId||'cmsg':'cms',name:t.name,pos:1e15+i,idLabels:[],desc:`Rarity: ${t.rarity||'Common'}\n\nCategory: ${cat}\n\nEffect: ${one(t.effect)}`+(t.requires?`\n\nRequires: ${one(t.requires)}`:'')+(t.notWith?`\n\nNot with: ${one(t.notWith)}`:'')})});
+}
 function build(b){
  const L=Object.fromEntries(b.lists.map(l=>[l.id,l]));
  const lab=Object.fromEntries(b.labels.map(l=>[l.id,l.name]));
@@ -274,10 +290,48 @@ function more(){
  return `<h1>More</h1><div class="grid">${[['nen','Nen'],['npcs','NPCs'],['crafting','Crafting']].concat(ex.map(k=>['x-'+slug(k),k.replace(/\s*\(W\.I\.P\)/,'')]),PAGES.map(p=>['p-'+slug(p.title),p.title])).map(([h,t])=>`<a class="tile" href="#${h}"><b>${esc(t)}</b></a>`).join('')}</div>`;
 }
 
+// lay clips out as a grid of small cards, each with its own text
+function compact(root){
+ for(const box of root.querySelectorAll('.box.md')){
+  if(/\(\d+%\)\s*$/.test(box.firstElementChild?.textContent||''))box.classList.add('tierbox');
+  let grid=null;
+  for(const el of [...box.children]){
+   if(el.tagName==='P'&&!el.children.length&&!el.textContent.replace(/[\s\u200b-\u200d\u2060\ufeff]/g,'')){el.remove();continue}
+   if(!el.classList.contains('clip')){if(!grid||!/^(P|H[1-6]|UL|OL)$/.test(el.tagName))grid=null;continue}
+   const txt=[];let e=el.previousElementSibling;
+   while(e&&/^(P|H[1-6]|UL|OL)$/.test(e.tagName)&&e!==box.firstElementChild&&!e.querySelector('img')){txt.unshift(e);const stop=/^H/.test(e.tagName);e=e.previousElementSibling;if(stop)break}
+   if(txt.length&&!/^H/.test(txt[0].tagName))txt.splice(0,txt.length-1);
+   const m=document.createElement('div');m.className='move';
+   if(!(grid&&(txt[0]||el).previousElementSibling===grid)){grid=document.createElement('div');grid.className='moves';(txt[0]||el).before(grid)}
+   m.append(el,...txt);grid.append(m);
+  }
+  // picture on the left, everything else beside it
+  const ps=[...box.children].filter(x=>x.matches('img.pic'));
+  if(ps.length&&box.querySelector('.moves')){
+   const side=document.createElement('div'),main=document.createElement('div');side.className='side';main.className='main';ps[0].before(side,main);side.append(...ps);
+   let n=main.nextElementSibling;while(n&&!(n.tagName==='H4'&&n.textContent==='Talents')){const x=n.nextElementSibling;main.append(n);n=x}
+   box.classList.add('haspic');
+  }
+ }
+}
+// cards added by admins: under a heading if one is given, otherwise with the page's other cards
+function addEntries(root,h){
+ for(const e of ENTRIES.filter(e=>e.page===h)){
+  const t=document.createElement('div');t.innerHTML=entryBox(e);const box=t.firstChild;const u=key(e.under);
+  const heads=[...root.querySelectorAll('h2,h3.tier,.box>h3')];
+  let at=u&&(heads.find(x=>key(x.textContent)===u)||heads.find(x=>key(x.textContent).startsWith(u)));
+  const cards=root.querySelector(':scope>.cards');
+  if(at){at=at.closest('.box')||at;const stop=at.tagName==='H2'?'h2':'h2,h3.tier';const inGrid=at.parentElement!==root;while(!inGrid&&at.nextElementSibling&&!at.nextElementSibling.matches(stop)&&!(at.nextElementSibling.querySelector(':scope>h3')&&/^[^(]*\(\d+%\)/.test(at.nextElementSibling.querySelector(':scope>h3').textContent)))at=at.nextElementSibling;at.after(box)}
+  else if(cards)cards.append(box);else root.append(box);
+  const chips=['hatsu','classes','subclasses'].includes(h)&&root.querySelector('.chips');
+  if(chips&&e.title){const a=document.createElement('a');a.href='#';a.textContent=e.title;a.onclick=()=>{box.scrollIntoView();return false};chips.append(a)}
+ }
+}
+
 function search(q){
  q=q.toLowerCase();const seen=new Set();
  const hits=D.all.filter(t=>t.list!=='Talents-GEAR'&&(t.name+' '+t.Effect+' '+t.tree).toLowerCase().includes(q)&&!seen.has(t.name+t.tree)&&seen.add(t.name+t.tree));
- return `<h1>Search: “${esc(q)}”</h1><p>${hits.length} result${hits.length===1?'':'s'}</p>${table(sortT(hits),{withPath:true})}`;
+ return `<h1>Search: “${esc(q)}”</h1><p>${hits.length} talent${hits.length===1?'':'s'}</p>${table(sortT(hits),{withPath:true})}${(x=>x.length?`<h2>Other pages</h2><div class="grid">${x.map(([l,t])=>`<a class="tile" href="#${esc(l)}"><b>${esc(t)}</b></a>`).join('')}</div>`:'')(ENTRIES.map(e=>[e.page,e.title,e.text]).concat(PAGES.map(p=>['p-'+slug(p.title),p.title,(p.text||'')+arr(p.cards).map(c=>c.title+' '+(c.text||'')).join(' ')])).filter(x=>(x[1]+' '+(x[2]||'')).toLowerCase().includes(q)))}`;
 }
 
 function route(){
@@ -288,7 +342,7 @@ function route(){
  const extra=Object.keys(D.extras).find(k=>'x-'+slug(k)===h);
  const own=PAGES.find(p=>'p-'+slug(p.title)===h);
  if(pathName)html=pathPage(pathName);
- else if(own)html=`<h1>${esc(own.title)}</h1><div class="md">${media(own)}</div>`;
+ else if(own)html=`<h1>${esc(own.title)}</h1><div class="box md">${media(own)}</div>${arr(own.cards).map(entryBox).join('')}`;
  else if(extra)html=mdPage(extra.replace(/\s*\(W\.I\.P\)/,''),D.extras[extra]);
  else if(h.startsWith('search-'))html=search(h.slice(7).replace(/-/g,' '));
  else switch(h){
@@ -308,8 +362,7 @@ function route(){
   case 'more':html=more();break;
   default:html=home();
  }
- html+=ENTRIES.filter(e=>e.page===h).map(entryBox).join('');
- app.innerHTML=html+`<p class="status">Live from Trello · loaded ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p>`;
+ const root=document.createElement('div');root.innerHTML=html;addEntries(root,h);compact(root);root.insertAdjacentHTML('beforeend',`<p class="status">Live from Trello · loaded ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p>`);app.replaceChildren(...root.childNodes);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
  window.scrollTo(0,0);
 }
@@ -333,12 +386,13 @@ Promise.all([
  fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
  fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
  fetch('images/trello/attachments.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
- ...['site','paths','entries','pictures','pages'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))
-]).then(([b,imgs,att,site,paths,entries,pictures,pages])=>{
+ ...['site','paths','entries','pictures','pages','talents'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))
+]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents])=>{
  SITE=site||{};ENTRIES=arr(entries);PAGES=arr(pages).filter(p=>p.title);
+ for(const p of PAGES)if(p.inMenu)document.getElementById('nav')?.insertAdjacentHTML('beforeend',`<a href="#p-${slug(p.title)}">${esc(p.title)}</a>`);
  for(const x of arr(pictures))if(x.card)PIC[key(x.card)]=x;
  if(arr(paths).length)PATHS=Object.fromEntries(paths.filter(p=>p.name).map(p=>[p.name,[arr(p.stats).join('/'),p.flavor||'']]));
- IMGS=new Set(imgs);ATT=att;D=build(b);route()})
+ IMGS=new Set(imgs);ATT=att;addTalents(b,arr(talents).filter(t=>t.name&&t.effect));D=build(b);route()})
  .catch(err=>{app.innerHTML=`<h1>Couldn't load the wiki</h1><p class="note">The data comes from the EXPEDITION Trello and it didn't load (${esc(err.message)}). Try refreshing.</p>`});
 }
 </script>
