@@ -203,7 +203,7 @@ function build(b){
   if(['Fishing','Blacksmith','Gardener','Miner','Lumberjack'].includes(t.group)){(trade[t.group]??=[]).push(t);continue}
   if(PATHS[t.tree]){(path[t.tree]??=new Map()).set(t.name,t)}
  }
- const named=n=>b.lists.find(l=>l.name===n);
+ const named=n=>b.lists.find(l=>l.name===n)||(n==='Rouge'?b.lists.find(l=>l.name==='Rogue'):undefined);
  const extras={};
  for(const n of ['Expedition','Nen','Important npcs (W.I.P)','Crafting Recipes','Mobs','Clans','Fighting Styles','Factions (W.I.P)','Global Events','Map','Armor','Crafted Weapons','Crafted Armor','Crafted Accessories','Threshold talents']){
   const l=named(n);if(l)extras[n]=listCards(l.id).filter(c=>!/^-+$/.test(c.name));
