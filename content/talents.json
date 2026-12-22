@@ -1,1 +1,73 @@
-[]
+[
+  {
+    "name": "Bubble Wrap",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Landing Elastic Slam gives you a barrier worth 7% of your max HP for 4s"
+  },
+  {
+    "name": "Extra Sticky",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Bungee Gum tethers last 3s longer"
+  },
+  {
+    "name": "Gift Wrapped",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Gum Clash (two tethered targets slammed together): +20% damage"
+  },
+  {
+    "name": "Rubber Body",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Casting a hatsu: take 10% less damage for 2s"
+  },
+  {
+    "name": "Snapback",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Pulling someone in stuns them 0.3s longer"
+  },
+  {
+    "name": "Taffy Pull",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Elastic Slam hits slow by 20% for 2s"
+  },
+  {
+    "name": "Texture Surprise",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Hatsu hits: 15% chance to Disorient for 1.25s (8s cd per target)"
+  },
+  {
+    "name": "Wide Open",
+    "kind": "Hatsu",
+    "belongsTo": "Bungee Gum",
+    "rarity": "Legendary",
+    "effect": "Gum Counter's stance lasts 40% longer; Gum Counter's cooldown is 15% longer"
+  },
+  {
+    "name": "Numbing Cold",
+    "kind": "Path",
+    "belongsTo": "Rime",
+    "rarity": "Rare",
+    "effect": "Hitting a freezing target slows it by 20% for 1.5s (6s cd per target)",
+    "requires": "25 VGR, 25 WIS"
+  },
+  {
+    "name": "Vigor & Power",
+    "kind": "Apex",
+    "rarity": "Exotic",
+    "effect": "Blocking a guard break doesn't break your guard; instead it deals heavy posture (at least half your max posture). You can parry guard breaks, even unparriable ones",
+    "requires": "85 PWR, 85 VGR"
+  }
+]
