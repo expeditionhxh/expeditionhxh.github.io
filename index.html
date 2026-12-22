@@ -174,33 +174,33 @@ const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/
 
 // Path info: stats and flavor lines
 let PATHS={
- "Breaker":["Power", "Posture damage and guard breaking"],
- "Warpath":["Power", "Bonuses for knocking people"],
- "Bulwark":["Vigor", "Blocking"],
- "Unbroken":["Vigor", "Max health and surviving at low HP"],
- "Tempest":["Agility", "Movement speed and dodging"],
- "Razor":["Agility", "Bleed and fast hits"],
- "Marathon":["Endurance", "Stamina regen and cheaper skills"],
- "Attrition":["Endurance", "Long fights and draining stamina"],
- "Aura":["Wisdom", "Nen regen and Nen drain"],
- "Hex":["Wisdom", "Poison and other status effects"],
- "Warlord":["Power/Vigor", "More damage after taking hits"],
- "Reaper":["Power/Agility", "More damage to low HP targets"],
- "Berserker":["Power/Endurance", "More damage at low HP"],
- "Aura Fist":["Power/Wisdom", "More damage while Nen is on"],
- "Cinder":["Power/Wisdom", "Burn damage"],
- "Counter":["Vigor/Agility", "Parrying"],
- "Juggernaut":["Vigor/Endurance", "Max posture and taking less damage"],
- "Monk":["Vigor/Wisdom", "Less damage taken while Nen is on"],
- "Rime":["Vigor/Wisdom", "Freezing"],
- "Skirmisher":["Agility/Endurance", "Running and air attacks"],
- "Trickster":["Agility/Wisdom", "Shrugging off hits and disorienting"],
- "Wildsman":["Endurance/Wisdom", "More damage to mobs"],
- "Titan":["Power/Vigor/Endurance", "Heavy attacks and max health"],
- "Phantom Blade":["Power/Agility/Wisdom", "First hits, marks and night damage"],
- "Vanguard":["Vigor/Agility/Endurance", "Blocking and defense while moving"],
- "Windwalker":["Agility/Endurance/Wisdom", "Air combat"],
- "Ascetic":["Power/Vigor/Wisdom", "Barriers and tankiness with Nen on"]
+ "Breaker":["Power", "I want to break any guard in front of me."],
+ "Warpath":["Power", "I want every knockdown to fuel the next."],
+ "Bulwark":["Vigor", "I want to be the wall they break on."],
+ "Unbroken":["Vigor", "I want to be too stubborn to fall."],
+ "Tempest":["Agility", "I want to never be where they swing."],
+ "Razor":["Agility", "I want to win with a thousand small cuts."],
+ "Marathon":["Endurance", ""],
+ "Attrition":["Endurance", ""],
+ "Aura":["Wisdom", "I want to spend my aura like a weapon."],
+ "Hex":["Wisdom", "I want those I fight to feel my ailments."],
+ "Warlord":["Power/Vigor", "I want to trade blows and win the trade."],
+ "Reaper":["Power/Agility", "I want to pick off the weak and finish the hurt."],
+ "Berserker":["Power/Endurance", ""],
+ "Aura Fist":["Power/Wisdom", "I want aura behind every punch."],
+ "Cinder":["Power/Wisdom", "I want to push my aura until it burns."],
+ "Counter":["Vigor/Agility", "I want their mistakes to become my openings."],
+ "Juggernaut":["Vigor/Endurance", ""],
+ "Monk":["Vigor/Wisdom", "I want a calm body and an iron mind."],
+ "Rime":["Vigor/Wisdom", "I want to still my aura until it freezes."],
+ "Skirmisher":["Agility/Endurance", ""],
+ "Trickster":["Agility/Wisdom", "I want them to wonder if it was me or a shadow."],
+ "Wildsman":["Endurance/Wisdom", ""],
+ "Titan":["Power/Vigor/Endurance", ""],
+ "Phantom Blade":["Power/Agility/Wisdom", "I want to strike from the dark."],
+ "Vanguard":["Vigor/Agility/Endurance", ""],
+ "Windwalker":["Agility/Endurance/Wisdom", ""],
+ "Ascetic":["Power/Vigor/Wisdom", "I want discipline in body and in aura."]
 };
 const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
@@ -305,7 +305,7 @@ function home(){
 
 let talTab='Power';
 const pathCard=p=>{const [st,fl]=PATHS[p],ts=D.path[p]||[],cap=ts.find(t=>t.Rarity==='Legendary'),ex=ts.find(t=>t.Rarity==='Exotic');
- return `<a class="pc" href="#path-${slug(p)}"><b>${esc(p)}</b><span class="st">${st.split('/').map(x=>`<i class="s-${x}">${x}</i>`).join('')}</span>${fl?`<em>${esc(fl)}</em>`:''}<small>${ts.length} talent${ts.length===1?'':'s'}${cap?` · Capstone: ${esc(cap.name)}`:''}${ex?` · Exotic: ${esc(ex.name)}`:''}</small></a>`};
+ return `<a class="pc" href="#path-${slug(p)}"><b>${esc(p)}</b><span class="st">${st.split('/').map(x=>`<i class="s-${x}">${x}</i>`).join('')}</span>${fl?`<em>"${esc(fl)}"</em>`:''}<small>${ts.length} talent${ts.length===1?'':'s'}${cap?` · Capstone: ${esc(cap.name)}`:''}${ex?` · Exotic: ${esc(ex.name)}`:''}</small></a>`};
 const pathGrid=(t,f)=>{const l=Object.keys(PATHS).filter(f);return l.length?`<h3 class="ph">${t}</h3><div class="pgrid">${l.map(pathCard).join('')}</div>`:''};
 const TALTABS=[...STATS,'Hybrid','Other','All'];
 function talPanel(t){
@@ -327,7 +327,7 @@ function pathPage(name){
  const ts=sortT(D.path[name]||[]);const [st,fl]=PATHS[name];
  const cap=ts.find(t=>t.Rarity==='Legendary'),ex=ts.find(t=>t.Rarity==='Exotic');
  return `<div class="crumbs"><a href="#talents">Talents</a> › ${esc(st.replace(/\//g,' + '))}</div>
- <h1>${esc(name)} Path</h1>${fl?`<p>${esc(fl)}</p>`:''}
+ <h1>${esc(name)} Path</h1>${fl?`<p class="flavor">"${esc(fl)}"</p>`:''}
  <p><b>Stats:</b> ${esc(st.split('/').join(', '))}${cap?` · <b>Capstone:</b> ${esc(cap.name)}`:''}${ex?` · <b>Exotic:</b> ${esc(ex.name)}`:''}</p>
  ${cap?`<div class="note">Own 3 ${esc(name)} talents and <b>${esc(cap.name)}</b> is put into every hand until you take it.${ex?` Then <b>${esc(ex.name)}</b> can appear.`:''}</div>`:'<div class="note">This path is missing some talents.</div>'}
  <h2>Talents</h2>${table(ts)}${navbox('Talent paths',[...STATS.map(s=>[s,pathLinks(p=>PATHS[p][0]===s)]),['Hybrid',pathLinks(p=>PATHS[p][0].includes('/'))],['Other',OTHERT]],'path-'+slug(name))}`;
