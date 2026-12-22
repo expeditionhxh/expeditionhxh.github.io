@@ -349,7 +349,7 @@ function itemPage(i){
  let h=`<div class="crumbs"><a href="#home">Home</a> › <a href="#${hh}">${hn}</a>${i.tier&&i.tier!==hn?` › ${esc(i.tier)}`:''}</div><h1>${esc(i.title)}</h1>`;
  if(i.intro)h+=`<div class="note md">${md(i.intro)}</div>`;
  if(has)h+=cardBox(i.card,i.trainer?'Trainer: '+i.trainer:k==='sub'?'Passives':'Moves');
- if(i.entry)h+=entryBox({...i.entry,title:''});
+ if(i.entry&&(i.entry.text||media(i.entry)))h+=entryBox({...i.entry,title:''});
  h+=i.extra.map(entryBox).join('');
  if(k==='trade'){const l=[...(i.npcs||[]),'Brannoc'].map(npc).filter(Boolean);if(l.length)h+=`<h2>NPCs</h2><div class="cards">${l.map(c=>cardBox(c)).join('')}</div>`}
  h+=`<h2>Talents</h2>${i.talents.length?(k==='trade'?'':`<p>These don't use a talent slot.</p>`)+table(sortT(i.talents),{notWith:false}):`<p class="note">No talents have been added for ${esc(i.title)} yet.</p>`}`;
@@ -398,7 +398,7 @@ const routeOf=k=>({'Nen':'nen','Important npcs (W.I.P)':'npcs','Crafting Recipes
 const pathLinks=f=>Object.keys(PATHS).filter(f).map(p=>['path-'+slug(p),p]);
 const OTHERT=[['neutral','Neutral'],['apex','Apex'],['gear','Gear'],['monster','Monster'],['threshold','Threshold']];
 function menus(){
- const ex=Object.keys(D.extras),guide=['Expedition','Nen','Mercy/Wrath'],items=['Armor','Crafting Recipes','Crafted Weapons','Crafted Armor','Crafted Accessories'];
+ const ex=Object.keys(D.extras),guide=['Expedition','Nen','Omen','Mercy/Wrath'],items=['Armor','Crafting Recipes','Crafted Weapons','Crafted Armor','Crafted Accessories'];
  const L=l=>l.filter(k=>ex.includes(k)).map(k=>[routeOf(k),label(k)]);
  const pages=PAGES.map(p=>['p-'+slug(p.title),p.title]);
  return [
@@ -494,6 +494,7 @@ function addEntries(root,h){
 function route(){
  if(!D)return;
  const full=decodeURIComponent(location.hash.slice(1))||'home',isQ=full.startsWith('search-');let [h,at]=isQ?[full]:full.split('~');
+ if(h==='x-mercy-wrath')h='x-omen';
  if(h==='npcs'&&at&&NPCS.some(n=>n.href==='npc-'+at)){h='npc-'+at;at=''}
  const person=NPCS.find(n=>n.href===h);
  const item=Object.keys(HUB).flatMap(k=>ITEMS[k]).find(i=>i.href===h);
@@ -569,7 +570,7 @@ Promise.all([
  ...['site','paths','entries','pictures','pages','talents','npcs'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)),
  fetch('images/cards/list.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
 ]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents,npcj,cards])=>{NPCJ=arr(npcj).filter(n=>n.name);CARDS=new Set(cards);
- SITE=site||{};ENTRIES=arr(entries);PAGES=arr(pages).filter(p=>p.title);
+ SITE=site||{};ENTRIES=arr(entries).map(e=>e.page==='x-mercy-wrath'?{...e,page:'x-omen'}:e);PAGES=arr(pages).filter(p=>p.title);
  for(const x of arr(pictures))if(x.card)PIC[key(x.card)]=x;
  if(arr(paths).length)PATHS=Object.fromEntries(paths.filter(p=>p.name).map(p=>[p.name,[arr(p.stats).join('/'),p.flavor||'']]));
  IMGS=new Set(imgs);ATT=att;ALLATT=new Set(Object.values(att).flat());addTalents(b,arr(talents).filter(t=>t.name&&t.effect));D=build(b);ITEMS=buildItems();NPCS=buildNpcs();INDEX=buildIndex();drawNav();route()})
