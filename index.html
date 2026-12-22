@@ -88,6 +88,8 @@ td.name{font-weight:600;white-space:nowrap}
 .r{font-weight:600}.r-Common{color:var(--common)}.r-Rare{color:var(--rare)}.r-Legendary{color:var(--legendary)}.r-Exotic{color:var(--exotic)}.r-Apex{color:var(--apex)}
 .md p{margin:.4em 0}.md h3,.md h2{border:0;margin:.8em 0 .3em;font-size:18px}
 .md img{max-width:100%}
+.pic{display:block;max-width:100%;max-height:420px;border-radius:8px;margin:.4em 0;cursor:zoom-in}
+.clip{margin:.6em 0}.clip iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .box h3{margin:0 0 .4em;font-size:18px}
@@ -135,7 +137,7 @@ const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
 const ORD={Common:0,Rare:1,Legendary:2,Exotic:3};
 
-let D=null, IMGS=new Set();
+let D=null, IMGS=new Set(), ATT={};
 
 function parse(desc){const o={};for(const m of String(desc||'').matchAll(/^(Rarity|Category|Effect|Requires|Not with):\s*(.*)$/gm))o[m[1]]=m[2].trim();return o}
 
@@ -150,7 +152,7 @@ function build(b){
   const m=p.Category.match(/^(.*?)\s*\((.+)\)$/);
   const group=m?m[1]:p.Category, tree=m?m[2]:p.Category;
   const labels=(c.idLabels||[]).map(i=>lab[i]);
-  all.push({name:c.name,list:list.name,group,tree,...p,apex:labels.includes('APEX')||tree==='Apex'});
+  all.push({id:c.id,name:c.name,list:list.name,group,tree,...p,apex:labels.includes('APEX')||tree==='Apex'});
  }
  // de-dup: gear list repeats talents; keep its own set but don't count it as path data
  const path={},gear=[],monster=[],neutral=[],apex={},cls={},sub={},hatsu={},trade={};
@@ -176,16 +178,18 @@ function build(b){
 
 const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.localeCompare(y.name));
 const rClass=r=>'r r-'+esc(r||'');
-function img(n){return IMGS.has(n)?`<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`:'<span>—</span>'}
+function img(n,id){if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:'<span>—</span>'}
+function pics(id){return (ATT[id]||[]).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')}
+function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip"><iframe src="https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
 
 function table(rows,{withPath=false,notWith=true}={}){
  if(!rows.length)return '<p class="note">Nothing here yet.</p>';
  const anyNot=notWith&&rows.some(t=>t['Not with']);
  const anyReq=rows.some(t=>t.Requires&&t.Requires!=='None');
  return `<div class="scroll"><table class="stack sortable"><thead><tr><th>Card</th><th>Talent</th>${withPath?'<th>Path</th>':''}<th>Rarity</th>${anyReq?'<th>Requires</th>':''}<th>Effect</th>${anyNot?'<th>Not with</th>':''}</tr></thead><tbody>`+
- rows.map(t=>`<tr><td class="card">${img(t.name)}</td><td class="name">${esc(t.name)}</td>${withPath?`<td>${PATHS[t.tree]?`<a href="#path-${slug(t.tree)}">${esc(t.tree)}</a>`:esc(t.tree)}</td>`:''}<td class="${rClass(t.Rarity)}">${esc(t.Rarity||'')}</td>${anyReq?`<td>${esc(t.Requires||'')}</td>`:''}<td>${esc(t.Effect)}</td>${anyNot?`<td>${esc(t['Not with']||'—')}</td>`:''}</tr>`).join('')+'</tbody></table></div>';
+ rows.map(t=>`<tr><td class="card">${img(t.name,t.id)}</td><td class="name">${esc(t.name)}</td>${withPath?`<td>${PATHS[t.tree]?`<a href="#path-${slug(t.tree)}">${esc(t.tree)}</a>`:esc(t.tree)}</td>`:''}<td class="${rClass(t.Rarity)}">${esc(t.Rarity||'')}</td>${anyReq?`<td>${esc(t.Requires||'')}</td>`:''}<td>${esc(t.Effect)}</td>${anyNot?`<td>${esc(t['Not with']||'—')}</td>`:''}</tr>`).join('')+'</tbody></table></div>';
 }
-const md=s=>window.marked?marked.parse(String(s||'').replace(/https?:\/\/trello\.com\S*/g,'')):esc(s);
+const md=s=>window.marked?marked.parse(medal(String(s||'').replace(/https?:\/\/trello\.com\S*/g,''))):esc(s);
 
 // ---------- pages ----------
 function home(){
@@ -248,7 +252,7 @@ function listPage(title,rows,intro='',opts={}){return `<div class="crumbs"><a hr
 
 function mdPage(title,cards,intro=''){
  if(!cards||!cards.length)return `<h1>${title}</h1><p class="note">Nothing here yet.</p>`;
- return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`<div class="box md"><h3>${esc(c.name)}</h3>${md(c.desc)}</div>`).join('')}</div>`;
+ return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`<div class="box md"><h3>${esc(c.name)}</h3>${pics(c.id)}${md(c.desc)}</div>`).join('')}</div>`;
 }
 
 function more(){
@@ -300,7 +304,7 @@ document.addEventListener('click',e=>{
   const dir=th.dataset.dir==='a'?'d':'a';th.dataset.dir=dir;
   const key=r=>{const t=r.cells[i].textContent.trim();const o=ORD[t];return o!==undefined?o:t};
   [...body.rows].sort((a,b)=>{const x=key(a),y=key(b);const c=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});return dir==='a'?c:-c}).forEach(r=>body.appendChild(r));return}
- const im=e.target.closest('td.card img');const z=document.getElementById('zoom');
+ const im=e.target.closest('td.card img,img.pic');const z=document.getElementById('zoom');
  if(im){z.querySelector('img').src=im.src;z.style.display='grid';return}
  if(e.target.closest('#zoom'))z.style.display='none';
 });
@@ -310,8 +314,9 @@ addEventListener('hashchange',route);
 
 Promise.all([
  fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
- fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[])
-]).then(([b,imgs])=>{IMGS=new Set(imgs);D=build(b);route()})
+ fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
+ fetch('images/trello/attachments.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+]).then(([b,imgs,att])=>{IMGS=new Set(imgs);ATT=att;D=build(b);route()})
  .catch(err=>{app.innerHTML=`<h1>Couldn't load the wiki</h1><p class="note">The data comes from the EXPEDITION Trello and it didn't load (${esc(err.message)}). Try refreshing.</p>`});
 }
 </script>
