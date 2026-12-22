@@ -437,6 +437,6 @@ content:
           multiple: true
           values: [Power, Vigor, Agility, Endurance, Wisdom]
       - name: flavor
-        label: Short description
+        label: In-game line
         type: string
 
