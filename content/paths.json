@@ -1,0 +1,213 @@
+[
+  {
+    "name": "Breaker",
+    "stats": [
+      "Power"
+    ],
+    "flavor": "Guards were made to break."
+  },
+  {
+    "name": "Warpath",
+    "stats": [
+      "Power"
+    ],
+    "flavor": "Every knock feeds the next one."
+  },
+  {
+    "name": "Bulwark",
+    "stats": [
+      "Vigor"
+    ],
+    "flavor": "Let them hit the wall."
+  },
+  {
+    "name": "Unbroken",
+    "stats": [
+      "Vigor"
+    ],
+    "flavor": "Too stubborn to fall."
+  },
+  {
+    "name": "Tempest",
+    "stats": [
+      "Agility"
+    ],
+    "flavor": "Never where they swing."
+  },
+  {
+    "name": "Razor",
+    "stats": [
+      "Agility"
+    ],
+    "flavor": "A thousand small cuts."
+  },
+  {
+    "name": "Marathon",
+    "stats": [
+      "Endurance"
+    ],
+    "flavor": "Your lungs never quit."
+  },
+  {
+    "name": "Attrition",
+    "stats": [
+      "Endurance"
+    ],
+    "flavor": "Outlast, then overwhelm."
+  },
+  {
+    "name": "Aura",
+    "stats": [
+      "Wisdom"
+    ],
+    "flavor": "Aura is a resource. Spend it well."
+  },
+  {
+    "name": "Hex",
+    "stats": [
+      "Wisdom"
+    ],
+    "flavor": "Sickness is a weapon."
+  },
+  {
+    "name": "Warlord",
+    "stats": [
+      "Power",
+      "Vigor"
+    ],
+    "flavor": "Trade blows and win the trade."
+  },
+  {
+    "name": "Reaper",
+    "stats": [
+      "Power",
+      "Agility"
+    ],
+    "flavor": "Pick the weak, finish the hurt."
+  },
+  {
+    "name": "Berserker",
+    "stats": [
+      "Power",
+      "Endurance"
+    ],
+    "flavor": "Pain is fuel."
+  },
+  {
+    "name": "Aura Fist",
+    "stats": [
+      "Power",
+      "Wisdom"
+    ],
+    "flavor": "Aura behind every punch."
+  },
+  {
+    "name": "Cinder",
+    "stats": [
+      "Power",
+      "Wisdom"
+    ],
+    "flavor": "I want to push my aura until it burns."
+  },
+  {
+    "name": "Counter",
+    "stats": [
+      "Vigor",
+      "Agility"
+    ],
+    "flavor": "Their mistake, your opening."
+  },
+  {
+    "name": "Juggernaut",
+    "stats": [
+      "Vigor",
+      "Endurance"
+    ],
+    "flavor": "Slow, steady, unstoppable."
+  },
+  {
+    "name": "Monk",
+    "stats": [
+      "Vigor",
+      "Wisdom"
+    ],
+    "flavor": "A calm body, an iron mind."
+  },
+  {
+    "name": "Rime",
+    "stats": [
+      "Vigor",
+      "Wisdom"
+    ],
+    "flavor": "I want to still my aura until it freezes."
+  },
+  {
+    "name": "Skirmisher",
+    "stats": [
+      "Agility",
+      "Endurance"
+    ],
+    "flavor": "Fight on the run."
+  },
+  {
+    "name": "Trickster",
+    "stats": [
+      "Agility",
+      "Wisdom"
+    ],
+    "flavor": "Was that you, or a shadow?"
+  },
+  {
+    "name": "Wildsman",
+    "stats": [
+      "Endurance",
+      "Wisdom"
+    ],
+    "flavor": "The wild is home."
+  },
+  {
+    "name": "Titan",
+    "stats": [
+      "Power",
+      "Vigor",
+      "Endurance"
+    ],
+    "flavor": "A mountain that walks."
+  },
+  {
+    "name": "Phantom Blade",
+    "stats": [
+      "Power",
+      "Agility",
+      "Wisdom"
+    ],
+    "flavor": "Strike from the dark."
+  },
+  {
+    "name": "Vanguard",
+    "stats": [
+      "Vigor",
+      "Agility",
+      "Endurance"
+    ],
+    "flavor": "First in, last out."
+  },
+  {
+    "name": "Windwalker",
+    "stats": [
+      "Agility",
+      "Endurance",
+      "Wisdom"
+    ],
+    "flavor": "Ride the wind."
+  },
+  {
+    "name": "Ascetic",
+    "stats": [
+      "Power",
+      "Vigor",
+      "Wisdom"
+    ],
+    "flavor": "Discipline in body and aura."
+  }
+]
