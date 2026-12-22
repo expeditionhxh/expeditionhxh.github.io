@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Nanami",
+    "type": "Quest",
+    "omen": "Positive",
+    "title": "Injured Traveler",
+    "image": "/images/uploads/nanami.png",
+    "about": "Nanami was hurt while bringing herbs back to the Spirit Church and needs help getting home.",
+    "quest": "Escort Nanami back to the Spirit Church. **Neither of you can die on the way**, or you fail the quest.",
+    "dialogue": [
+      {
+        "choice": "",
+        "text": "Oh... thank goodness! I was injured and can't make it back to the church on my own. Could you escort me safely?",
+        "after": ""
+      },
+      {
+        "choice": "[Asking what happened to her]",
+        "text": "I was bringing herbs back for the church. Something knocked me off the path. I didn't even see it, just felt the cold.",
+        "after": ""
+      },
+      {
+        "choice": "What church?",
+        "text": "The Spirit Church, past the hills. The sisters there take in anyone who's lost. They say the bells ring by themselves when someone is close to dying.",
+        "after": "[Asking what happened to her]"
+      },
+      {
+        "choice": "Do they?",
+        "text": "I heard them ring once, the night my father passed. I've never been afraid of the dark since. Only of being alone in it.",
+        "after": "What church?"
+      },
+      {
+        "choice": "You're not alone now.",
+        "text": "",
+        "after": "Do they?"
+      },
+      {
+        "choice": "[Agreeing to help]",
+        "text": "Thank you! Please keep me safe as we travel to my church. If anything happens to either of us, we won't make it.",
+        "after": ""
+      },
+      {
+        "choice": "Let's go.",
+        "text": "",
+        "after": "[Agreeing to help]"
+      },
+      {
+        "choice": "Actually, I can't right now.",
+        "text": "",
+        "after": "[Agreeing to help]"
+      }
+    ]
+  },
+  {
+    "name": "Mia",
+    "type": "Other",
+    "title": "The Mycologist",
+    "dialogue": [
+      {
+        "choice": "",
+        "text": "Careful where you step. Half of what grows here is listening, and the other half is hungry.",
+        "after": ""
+      },
+      {
+        "choice": "What are you studying?",
+        "text": "Fungi. The big red ones only fruit where something large has been feeding. I keep finding fresh ones.",
+        "after": ""
+      },
+      {
+        "choice": "What is the campfire for?",
+        "text": "At night, raw foxbear meat on those embers carries a scent for miles. Four cuts would do it. I haven't been brave enough to find out what answers.",
+        "after": ""
+      }
+    ]
+  }
+]
