@@ -174,20 +174,33 @@ const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/
 
 // Path info: stats and flavor lines
 let PATHS={
- Breaker:['Power','Guards were made to break.'],Warpath:['Power','Every knock feeds the next one.'],
- Bulwark:['Vigor','Let them hit the wall.'],Unbroken:['Vigor','Too stubborn to fall.'],
- Tempest:['Agility','Never where they swing.'],Razor:['Agility','A thousand small cuts.'],
- Marathon:['Endurance','Your lungs never quit.'],Attrition:['Endurance','Outlast, then overwhelm.'],
- Aura:['Wisdom','Aura is a resource. Spend it well.'],Hex:['Wisdom','Sickness is a weapon.'],
- Warlord:['Power/Vigor','Trade blows and win the trade.'],Reaper:['Power/Agility','Pick the weak, finish the hurt.'],
- Berserker:['Power/Endurance','Pain is fuel.'],'Aura Fist':['Power/Wisdom','Aura behind every punch.'],
- Cinder:['Power/Wisdom','I want to push my aura until it burns.'],Counter:['Vigor/Agility','Their mistake, your opening.'],
- Juggernaut:['Vigor/Endurance','Slow, steady, unstoppable.'],Monk:['Vigor/Wisdom','A calm body, an iron mind.'],
- Rime:['Vigor/Wisdom','I want to still my aura until it freezes.'],Skirmisher:['Agility/Endurance','Fight on the run.'],
- Trickster:['Agility/Wisdom','Was that you, or a shadow?'],Wildsman:['Endurance/Wisdom','The wild is home.'],
- Titan:['Power/Vigor/Endurance','A mountain that walks.'],'Phantom Blade':['Power/Agility/Wisdom','Strike from the dark.'],
- Vanguard:['Vigor/Agility/Endurance','First in, last out.'],Windwalker:['Agility/Endurance/Wisdom','Ride the wind.'],
- Ascetic:['Power/Vigor/Wisdom','Discipline in body and aura.']
+ "Breaker":["Power", "I want to break any guard in front of me."],
+ "Warpath":["Power", "I want every knockdown to fuel the next."],
+ "Bulwark":["Vigor", "I want to be the wall they break on."],
+ "Unbroken":["Vigor", "I want to be too stubborn to fall."],
+ "Tempest":["Agility", "I want to never be where they swing."],
+ "Razor":["Agility", "I want to win with a thousand small cuts."],
+ "Marathon":["Endurance", ""],
+ "Attrition":["Endurance", ""],
+ "Aura":["Wisdom", "I want to spend my aura like a weapon."],
+ "Hex":["Wisdom", "I want those I fight to feel my ailments."],
+ "Warlord":["Power/Vigor", "I want to trade blows and win the trade."],
+ "Reaper":["Power/Agility", "I want to pick off the weak and finish the hurt."],
+ "Berserker":["Power/Endurance", ""],
+ "Aura Fist":["Power/Wisdom", "I want aura behind every punch."],
+ "Cinder":["Power/Wisdom", "I want to push my aura until it burns."],
+ "Counter":["Vigor/Agility", "I want their mistakes to become my openings."],
+ "Juggernaut":["Vigor/Endurance", ""],
+ "Monk":["Vigor/Wisdom", "I want a calm body and an iron mind."],
+ "Rime":["Vigor/Wisdom", "I want to still my aura until it freezes."],
+ "Skirmisher":["Agility/Endurance", ""],
+ "Trickster":["Agility/Wisdom", "I want them to wonder if it was me or a shadow."],
+ "Wildsman":["Endurance/Wisdom", ""],
+ "Titan":["Power/Vigor/Endurance", ""],
+ "Phantom Blade":["Power/Agility/Wisdom", "I want to strike from the dark."],
+ "Vanguard":["Vigor/Agility/Endurance", ""],
+ "Windwalker":["Agility/Endurance/Wisdom", ""],
+ "Ascetic":["Power/Vigor/Wisdom", "I want discipline in body and in aura."]
 };
 const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
@@ -292,7 +305,7 @@ function home(){
 
 let talTab='Power';
 const pathCard=p=>{const [st,fl]=PATHS[p],ts=D.path[p]||[],cap=ts.find(t=>t.Rarity==='Legendary'),ex=ts.find(t=>t.Rarity==='Exotic');
- return `<a class="pc" href="#path-${slug(p)}"><b>${esc(p)}</b><span class="st">${st.split('/').map(x=>`<i class="s-${x}">${x}</i>`).join('')}</span><em>${esc(fl)}</em><small>${ts.length} talent${ts.length===1?'':'s'}${cap?` · Capstone: ${esc(cap.name)}`:''}${ex?` · Exotic: ${esc(ex.name)}`:''}</small></a>`};
+ return `<a class="pc" href="#path-${slug(p)}"><b>${esc(p)}</b><span class="st">${st.split('/').map(x=>`<i class="s-${x}">${x}</i>`).join('')}</span>${fl?`<em>${esc(fl)}</em>`:''}<small>${ts.length} talent${ts.length===1?'':'s'}${cap?` · Capstone: ${esc(cap.name)}`:''}${ex?` · Exotic: ${esc(ex.name)}`:''}</small></a>`};
 const pathGrid=(t,f)=>{const l=Object.keys(PATHS).filter(f);return l.length?`<h3 class="ph">${t}</h3><div class="pgrid">${l.map(pathCard).join('')}</div>`:''};
 const TALTABS=[...STATS,'Hybrid','Other','All'];
 function talPanel(t){
@@ -314,9 +327,9 @@ function pathPage(name){
  const ts=sortT(D.path[name]||[]);const [st,fl]=PATHS[name];
  const cap=ts.find(t=>t.Rarity==='Legendary'),ex=ts.find(t=>t.Rarity==='Exotic');
  return `<div class="crumbs"><a href="#talents">Talents</a> › ${esc(st.replace(/\//g,' + '))}</div>
- <h1>${esc(name)} Path</h1><p class="flavor">"${esc(fl)}"</p>
- <p>The <b>${esc(name)} Path</b> uses ${esc(st.split('/').join(' and '))}.${cap?` Its capstone is <b>${esc(cap.name)}</b>`:''}${ex?` and its Exotic is <b>${esc(ex.name)}</b>`:''}.</p>
- ${cap?`<div class="note">Own 3 ${esc(name)} talents and <b>${esc(cap.name)}</b> is put into every hand until you take it.${ex?` Then <b>${esc(ex.name)}</b> can appear.`:''}</div>`:'<div class="note">Some of this path\'s talents haven\'t been documented yet.</div>'}
+ <h1>${esc(name)} Path</h1>${fl?`<p class="flavor">"${esc(fl)}"</p>`:''}
+ <p><b>Stats:</b> ${esc(st.split('/').join(', '))}${cap?` · <b>Capstone:</b> ${esc(cap.name)}`:''}${ex?` · <b>Exotic:</b> ${esc(ex.name)}`:''}</p>
+ ${cap?`<div class="note">Own 3 ${esc(name)} talents and <b>${esc(cap.name)}</b> is put into every hand until you take it.${ex?` Then <b>${esc(ex.name)}</b> can appear.`:''}</div>`:'<div class="note">This path is missing some talents.</div>'}
  <h2>Talents</h2>${table(ts)}${navbox('Talent paths',[...STATS.map(s=>[s,pathLinks(p=>PATHS[p][0]===s)]),['Hybrid',pathLinks(p=>PATHS[p][0].includes('/'))],['Other',OTHERT]],'path-'+slug(name))}`;
 }
 
@@ -397,7 +410,7 @@ function dialogue(list){
  const out=kids('');return out+list.filter(d=>!seen.has(d)).map(node).join('');
 }
 const npcGroups=()=>{const g=[];for(const n of NPCS){let x=g.find(y=>y[0]===n.group);if(!x)g.push(x=[n.group,[]]);x[1].push(n)}return g};
-function npcHub(){return `<h1>NPCs</h1><p>Pick an NPC to see what they do and what they say.</p>`+npcGroups().map(([t,l])=>`<h2>${esc(t)}</h2><div class="gal npcg">${l.map(n=>tile(n.href,n.name,n.title,n.img)).join('')}</div>`).join('')}
+function npcHub(){return `<h1>NPCs</h1><p>NPCs, what they do and their dialogue.</p>`+npcGroups().map(([t,l])=>`<h2>${esc(t)}</h2><div class="gal npcg">${l.map(n=>tile(n.href,n.name,n.title,n.img)).join('')}</div>`).join('')}
 function npcPage(n){
  const j=n.j||{},row=(a,b)=>b?`<tr><th>${a}</th><td>${b}</td></tr>`:'',pics2=n.card?(ATT[n.card.id]||[]).slice(1).map(a=>pic(`images/trello/${a}.webp`)).join(''):'';
  const trades=ITEMS.trade.filter(t=>(t.npcs||[]).some(x=>key(x)===key(n.name))).map(t=>`<a href="#${t.href}">${esc(t.title)}</a>`).join(', ');
@@ -442,11 +455,11 @@ function wepTable(t){
 const loopSeen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.2});
 const watchLoops=()=>{loopSeen.disconnect();document.querySelectorAll('.loop video').forEach(v=>{v.muted=true;loopSeen.observe(v)})};
 function weaponHub(){
- return `<h1>Weapons</h1><p>Pick a weapon type to see every weapon of that kind and its stats.</p><div class="gal wepg">${wepTypes().map(c=>{const l=WEAPONS.filter(w=>wepClass(w)===c);return tile(wepHref(c),c,l.length+(l.length===1?' weapon':' weapons'),l.find(w=>w.image)?.image)}).join('')}</div>
+ return `<h1>Weapons</h1><p>Weapons sorted by type.</p><div class="gal wepg">${wepTypes().map(c=>{const l=WEAPONS.filter(w=>wepClass(w)===c);return tile(wepHref(c),c,l.length+(l.length===1?' weapon':' weapons'),l.find(w=>w.image)?.image)}).join('')}</div>
  <p>Looking for materials? See <a href="#x-crafted-weapons">Crafted Weapons</a>.</p>`;
 }
 function weaponPage(c){
- return `<div class="crumbs"><a href="#home">Home</a> › <a href="#weapons">Weapons</a></div><h1>${esc(c)}</h1><p>These are base stats. Bonus stats under Critical, like gear penetration, damage or heft, are pips. They're different on every copy, and <a href="#npc-grimbold">Grimbold</a> can enhance or reroll them.</p>
+ return `<div class="crumbs"><a href="#home">Home</a> › <a href="#weapons">Weapons</a></div><h1>${esc(c)}</h1><p>Base stats only. Pips (gear penetration, damage, heft and so on) are random, and <a href="#npc-grimbold">Grimbold</a> can enhance or reroll them.</p>
  ${wepTable(c)}${navbox('Weapons',wepTypes().map(t=>[t,WEAPONS.filter(w=>wepClass(w)===t).map(w=>[wepHref(t)+'~'+slug(w.name),w.name])]),'')}`;
 }
 // ---------- quests: NPC quests are added by themselves ----------
@@ -459,7 +472,7 @@ function questPage(){
  const g={};for(const q of questRows())(g[q.section||'NPC quests']??=[]).push(q);
  const who=n=>{const p=NPCS.find(x=>key(x.name)===key(n)||key(n).startsWith(key(x.name)+' ('));return p?`<a href="#${p.href}">${esc(n)}</a>`:esc(n||'')};
  const order=['Positive Omen quests','Negative Omen quests','NPC quests'],keys=Object.keys(g).sort((a,b)=>(order.indexOf(a)+1||9)-(order.indexOf(b)+1||9));
- return `<h1>Quests</h1><p>Every quest and trial on the wiki. More get added as they're documented.</p>`+keys.map(k=>`<h2>${esc(k)}</h2><div class="scroll"><table class="stack sortable qt"><thead><tr><th>Quest</th><th>Given by</th><th>What to do</th><th>Needs</th><th>Reward</th></tr></thead><tbody>${g[k].map(q=>`<tr data-a="${slug(q.name)}"><td class="name">${esc(q.name)}</td><td>${who(q.giver)}</td><td>${inline(q.todo)}</td><td>${esc(q.needs||'')}</td><td>${inline(q.reward)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+ return `<h1>Quests</h1><p>All quests and trials. </p>`+keys.map(k=>`<h2>${esc(k)}</h2><div class="scroll"><table class="stack sortable qt"><thead><tr><th>Quest</th><th>Given by</th><th>What to do</th><th>Needs</th><th>Reward</th></tr></thead><tbody>${g[k].map(q=>`<tr data-a="${slug(q.name)}"><td class="name">${esc(q.name)}</td><td>${who(q.giver)}</td><td>${inline(q.todo)}</td><td>${esc(q.needs||'')}</td><td>${inline(q.reward)}</td></tr>`).join('')}</tbody></table></div>`).join('');
 }
 
 // ---------- menus ----------
@@ -606,7 +619,7 @@ function route(){
   case 'gear':html=listPage('Gear Talents',D.gear,'<p>Gear can roll a talent. It is active while you wear the gear. Some gear versions are slightly weaker than the normal talent.</p>');break;
   case 'monster':html=listPage('Monster Talents',D.monster,'<p>Talents that only work against mobs, bosses, or outlaws, or that help you farm.</p>');break;
   case 'neutral':html=listPage('Neutral Talents',D.neutral,'<p>Neutral talents need no stats and belong to no path.</p>');break;
-  case 'apex':html=listPage('Apex Talents',D.apex,'<p>Apex talents need very high stats and roll like Exotics. They have no path.</p>');break;
+  case 'apex':html=listPage('Apex Talents',D.apex,'<p>Apex talents need very high stats and have no path. They roll like Exotics.</p>');break;
   case 'threshold':html=mdPage('Threshold Talents',D.extras['Threshold talents']);break;
   case 'nen':html=mdPage('Nen',D.extras['Nen']);break;
   case 'npcs':html=npcHub();break;
