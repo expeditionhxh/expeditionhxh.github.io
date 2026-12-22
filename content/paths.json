@@ -4,70 +4,70 @@
     "stats": [
       "Power"
     ],
-    "flavor": "Guards were made to break."
+    "flavor": "I want to break any guard in front of me."
   },
   {
     "name": "Warpath",
     "stats": [
       "Power"
     ],
-    "flavor": "Every knock feeds the next one."
+    "flavor": "I want every knockdown to fuel the next."
   },
   {
     "name": "Bulwark",
     "stats": [
       "Vigor"
     ],
-    "flavor": "Let them hit the wall."
+    "flavor": "I want to be the wall they break on."
   },
   {
     "name": "Unbroken",
     "stats": [
       "Vigor"
     ],
-    "flavor": "Too stubborn to fall."
+    "flavor": "I want to be too stubborn to fall."
   },
   {
     "name": "Tempest",
     "stats": [
       "Agility"
     ],
-    "flavor": "Never where they swing."
+    "flavor": "I want to never be where they swing."
   },
   {
     "name": "Razor",
     "stats": [
       "Agility"
     ],
-    "flavor": "A thousand small cuts."
+    "flavor": "I want to win with a thousand small cuts."
   },
   {
     "name": "Marathon",
     "stats": [
       "Endurance"
     ],
-    "flavor": "Your lungs never quit."
+    "flavor": ""
   },
   {
     "name": "Attrition",
     "stats": [
       "Endurance"
     ],
-    "flavor": "Outlast, then overwhelm."
+    "flavor": ""
   },
   {
     "name": "Aura",
     "stats": [
       "Wisdom"
     ],
-    "flavor": "Aura is a resource. Spend it well."
+    "flavor": "I want to spend my aura like a weapon."
   },
   {
     "name": "Hex",
     "stats": [
       "Wisdom"
     ],
-    "flavor": "Sickness is a weapon."
+    "flavor": "I want those I fight to feel my ailments."
   },
   {
     "name": "Warlord",
@@ -75,7 +75,7 @@
       "Power",
       "Vigor"
     ],
-    "flavor": "Trade blows and win the trade."
+    "flavor": "I want to trade blows and win the trade."
   },
   {
     "name": "Reaper",
@@ -83,7 +83,7 @@
       "Power",
       "Agility"
     ],
-    "flavor": "Pick the weak, finish the hurt."
+    "flavor": "I want to pick off the weak and finish the hurt."
   },
   {
     "name": "Berserker",
@@ -91,7 +91,7 @@
       "Power",
       "Endurance"
     ],
-    "flavor": "Pain is fuel."
+    "flavor": ""
   },
   {
     "name": "Aura Fist",
@@ -99,7 +99,7 @@
       "Power",
       "Wisdom"
     ],
-    "flavor": "Aura behind every punch."
+    "flavor": "I want aura behind every punch."
   },
   {
     "name": "Cinder",
@@ -115,7 +115,7 @@
       "Vigor",
       "Agility"
     ],
-    "flavor": "Their mistake, your opening."
+    "flavor": "I want their mistakes to become my openings."
   },
   {
     "name": "Juggernaut",
@@ -123,7 +123,7 @@
       "Vigor",
       "Endurance"
     ],
-    "flavor": "Slow, steady, unstoppable."
+    "flavor": ""
   },
   {
     "name": "Monk",
@@ -131,7 +131,7 @@
       "Vigor",
       "Wisdom"
     ],
-    "flavor": "A calm body, an iron mind."
+    "flavor": "I want a calm body and an iron mind."
   },
   {
     "name": "Rime",
@@ -147,7 +147,7 @@
       "Agility",
       "Endurance"
     ],
-    "flavor": "Fight on the run."
+    "flavor": ""
   },
   {
     "name": "Trickster",
@@ -155,7 +155,7 @@
       "Agility",
       "Wisdom"
     ],
-    "flavor": "Was that you, or a shadow?"
+    "flavor": "I want them to wonder if it was me or a shadow."
   },
   {
     "name": "Wildsman",
@@ -163,7 +163,7 @@
       "Endurance",
       "Wisdom"
     ],
-    "flavor": "The wild is home."
+    "flavor": ""
   },
   {
     "name": "Titan",
@@ -172,7 +172,7 @@
       "Vigor",
       "Endurance"
     ],
-    "flavor": "A mountain that walks."
+    "flavor": ""
   },
   {
     "name": "Phantom Blade",
@@ -181,7 +181,7 @@
       "Agility",
       "Wisdom"
     ],
-    "flavor": "Strike from the dark."
+    "flavor": "I want to strike from the dark."
   },
   {
     "name": "Vanguard",
@@ -190,7 +190,7 @@
       "Agility",
       "Endurance"
     ],
-    "flavor": "First in, last out."
+    "flavor": ""
   },
   {
     "name": "Windwalker",
@@ -199,7 +199,7 @@
       "Endurance",
       "Wisdom"
     ],
-    "flavor": "Ride the wind."
+    "flavor": ""
   },
   {
     "name": "Ascetic",
@@ -208,6 +208,6 @@
       "Vigor",
       "Wisdom"
     ],
-    "flavor": "Discipline in body and aura."
+    "flavor": "I want discipline in body and in aura."
   }
 ]
