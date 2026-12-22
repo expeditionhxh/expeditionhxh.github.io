@@ -8,6 +8,26 @@
     "posture": 34,
     "critical": "x1.5",
     "value": 500,
-    "image": "/images/uploads/weapon-metal-tonfa.webp"
+    "image": "/images/uploads/weapon-metal-tonfa.webp",
+    "class": "Fist"
+  },
+  {
+    "name": "Knuckle Knives",
+    "rarity": "Common",
+    "class": "Fist",
+    "type": "Slash",
+    "damage": 5,
+    "hitSpeed": "0.24s",
+    "posture": 34,
+    "critical": "x1.5",
+    "value": 500,
+    "image": "/images/uploads/weapon-knuckle-knives.webp"
+  },
+  {
+    "name": "Iron Sword",
+    "class": "Sword",
+    "image": "/images/uploads/weapon-iron-sword.webp",
+    "video": "/videos/uploads/weapon-iron-sword.mp4",
+    "poster": "/images/uploads/weapon-iron-sword-attack.webp"
   }
 ]
