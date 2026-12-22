@@ -25,7 +25,14 @@
   },
   {
     "name": "Iron Sword",
+    "rarity": "Common",
     "class": "Sword",
+    "type": "Slash",
+    "damage": 5.5,
+    "hitSpeed": "0.27s",
+    "posture": 30,
+    "critical": "x1.5",
+    "value": 450,
     "image": "/images/uploads/weapon-iron-sword.webp",
     "video": "/videos/uploads/weapon-iron-sword.mp4",
     "poster": "/images/uploads/weapon-iron-sword-attack.webp"
