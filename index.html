@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expedition Wiki</title>
+<meta name="description" content="Community wiki for EXPEDITION, a Roblox Hunter x Hunter RPG: talents, paths, classes, subclasses, hatsu, Nen, trades, crafting and NPCs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121315;--panel:#1b1d21;--panel2:#23262b;--line:#30343a;--ink:#e6e3dc;--dim:#9a9a9a;--acc:#c9a14a;--acc2:#4fb3a9;
+--common:#a3a3a3;--rare:#5b9be0;--legendary:#e0b03a;--exotic:#e0534d;--apex:#b46ae0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px;margin-top:1.6em;border-bottom:1px solid var(--line);padding-bottom:.3em}h3{font-size:18px;margin-top:1.2em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:#0c0d0ef2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{max-width:1240px;margin:auto;display:flex;gap:16px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--ink);letter-spacing:.5px}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);padding:8px 10px;border-radius:6px;font-weight:500;font-size:15px}
+nav a:hover,nav a.on{background:var(--panel2);text-decoration:none}
+#q{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 12px;font:16px Inter,sans-serif;width:220px}
+#q:focus{outline:2px solid var(--acc);outline-offset:1px}
+
+main{max-width:1240px;margin:auto;padding:24px 16px 60px}
+.crumbs{color:var(--dim);font-size:14px;margin-bottom:10px}
+.flavor{font-style:italic;color:var(--dim);font-size:18px;margin:-4px 0 14px}
+.note{background:var(--panel);border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:14px 0;color:#cfcac0}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:600;color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.status{color:var(--dim);font-size:13px;text-align:right;margin-top:-6px}
+</style>
+</head>
+<body>
+
+<header><div class="bar">
+  <a class="logo" href="#home">EXPEDITION <span>Wiki</span></a>
+  <nav id="nav">
+    <a href="#talents">Talents</a>
+    <a href="#classes">Classes</a>
+    <a href="#subclasses">Subclasses</a>
+    <a href="#hatsu">Hatsu</a>
+    <a href="#trades">Trades</a>
+    <a href="#more">More</a>
+  </nav>
+  <input id="q" type="search" placeholder="Search talents…" aria-label="Search the wiki">
+</div></header>
+
+<style>
+.hero{position:relative;border-radius:12px;overflow:hidden;margin-bottom:8px;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:clamp(220px,38vw,420px);object-fit:cover}
+.hero div{position:absolute;inset:auto 0 0 0;padding:24px;background:linear-gradient(transparent,#000c)}
+.hero h1{margin:0;text-shadow:0 2px 10px #000}
+.hero p{margin:.3em 0 0;color:#ddd}
+.emblem{display:block;margin:0 auto 8px;width:180px;image-rendering:pixelated}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);display:block}
+.tile:hover{border-color:var(--acc);text-decoration:none}
+.tile b{display:block;font-family:Cinzel,serif;font-size:17px}
+.tile small{color:var(--dim)}
+.statrow{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;background:var(--panel)}
+.statrow>div{padding:10px 14px;border-bottom:1px solid var(--line)}
+.statrow>div:nth-last-child(-n+2){border-bottom:0}
+.statrow .k{background:var(--panel2);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+.chips small{color:var(--dim)}
+@media(max-width:600px){.statrow{grid-template-columns:1fr}.statrow .k{border-bottom:0}}
+</style>
+<main id="app"><p>Loading the wiki…</p></main>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th{background:var(--panel2);text-align:left;font-weight:600;padding:10px 12px;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--acc)}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+td.card{width:118px;text-align:center}
+td.card img{width:100px;display:block;margin:auto;border-radius:6px;cursor:zoom-in}
+td.card span{color:var(--dim)}
+td.name{font-weight:600;white-space:nowrap}
+.r{font-weight:600}.r-Common{color:var(--common)}.r-Rare{color:var(--rare)}.r-Legendary{color:var(--legendary)}.r-Exotic{color:var(--exotic)}.r-Apex{color:var(--apex)}
+.md p{margin:.4em 0}.md h3,.md h2{border:0;margin:.8em 0 .3em;font-size:18px}
+.md img{max-width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box h3{margin:0 0 .4em;font-size:18px}
+#zoom{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;cursor:zoom-out}
+#zoom img{max-height:85vh;max-width:90vw;image-rendering:auto}
+@media(max-width:700px){
+ .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 12px 3px 8.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--dim)}
+ .stack td:empty{display:none}.stack td.card{width:auto;padding-left:12px}.stack td.card::before{display:none}
+}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center;padding:24px 16px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<div id="zoom" role="dialog" aria-label="Card image"><img alt=""></div>
+<footer>Fan-made wiki for <a href="https://www.roblox.com/games/75430526685555/EXPEDITION">EXPEDITION</a>. Data loads live from the official Trello. · <a href="https://discord.com/invite/expedition">Discord</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+const BOARD='qwHn2nkS';
+const API=`https://api.trello.com/1/boards/${BOARD}?lists=open&cards=open&card_fields=name,desc,idList,pos,idLabels&labels=all&fields=name`;
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+// Path info: stats and flavor lines
+const PATHS={
+ Breaker:['Power','Guards were made to break.'],Warpath:['Power','Every knock feeds the next one.'],
+ Bulwark:['Vigor','Let them hit the wall.'],Unbroken:['Vigor','Too stubborn to fall.'],
+ Tempest:['Agility','Never where they swing.'],Razor:['Agility','A thousand small cuts.'],
+ Marathon:['Endurance','Your lungs never quit.'],Attrition:['Endurance','Outlast, then overwhelm.'],
+ Aura:['Wisdom','Aura is a resource. Spend it well.'],Hex:['Wisdom','Sickness is a weapon.'],
+ Warlord:['Power/Vigor','Trade blows and win the trade.'],Reaper:['Power/Agility','Pick the weak, finish the hurt.'],
+ Berserker:['Power/Endurance','Pain is fuel.'],'Aura Fist':['Power/Wisdom','Aura behind every punch.'],
+ Cinder:['Power/Wisdom','I want to push my aura until it burns.'],Counter:['Vigor/Agility','Their mistake, your opening.'],
+ Juggernaut:['Vigor/Endurance','Slow, steady, unstoppable.'],Monk:['Vigor/Wisdom','A calm body, an iron mind.'],
+ Rime:['Vigor/Wisdom','I want to still my aura until it freezes.'],Skirmisher:['Agility/Endurance','Fight on the run.'],
+ Trickster:['Agility/Wisdom','Was that you, or a shadow?'],Wildsman:['Endurance/Wisdom','The wild is home.'],
+ Titan:['Power/Vigor/Endurance','A mountain that walks.'],'Phantom Blade':['Power/Agility/Wisdom','Strike from the dark.'],
+ Vanguard:['Vigor/Agility/Endurance','First in, last out.'],Windwalker:['Agility/Endurance/Wisdom','Ride the wind.'],
+ Ascetic:['Power/Vigor/Wisdom','Discipline in body and aura.']
+};
+const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
+const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
+const ORD={Common:0,Rare:1,Legendary:2,Exotic:3};
+
+let D=null, IMGS=new Set();
+
+function parse(desc){const o={};for(const m of String(desc||'').matchAll(/^(Rarity|Category|Effect|Requires|Not with):\s*(.*)$/gm))o[m[1]]=m[2].trim();return o}
+
+function build(b){
+ const L=Object.fromEntries(b.lists.map(l=>[l.id,l]));
+ const lab=Object.fromEntries(b.labels.map(l=>[l.id,l.name]));
+ const listCards=id=>b.cards.filter(c=>c.idList===id).sort((x,y)=>x.pos-y.pos);
+ const all=[];
+ for(const c of b.cards){
+  const list=L[c.idList];if(!list)continue;
+  const p=parse(c.desc);if(!p.Effect||!p.Category)continue;
+  const m=p.Category.match(/^(.*?)\s*\((.+)\)$/);
+  const group=m?m[1]:p.Category, tree=m?m[2]:p.Category;
+  const labels=(c.idLabels||[]).map(i=>lab[i]);
+  all.push({name:c.name,list:list.name,group,tree,...p,apex:labels.includes('APEX')||tree==='Apex'});
+ }
+ // de-dup: gear list repeats talents; keep its own set but don't count it as path data
+ const path={},gear=[],monster=[],neutral=[],apex={},cls={},sub={},hatsu={},trade={};
+ for(const t of all){
+  if(t.list==='Talents-GEAR'){gear.push(t);continue}
+  if(t.group==='Monster'){monster.push(t);continue}
+  if(t.group==='Neutral'){neutral.push(t);continue}
+  if(t.tree==='Apex'){apex[t.name]=t;continue}
+  if(t.group==='Class'){(cls[t.tree]??=[]).push(t);continue}
+  if(t.group==='Subclass'){(sub[t.tree]??=[]).push(t);continue}
+  if(t.group==='Hatsu'){(hatsu[t.tree]??=[]).push(t);continue}
+  if(['Fishing','Blacksmith','Gardener','Miner','Lumberjack'].includes(t.group)){(trade[t.group]??=[]).push(t);continue}
+  if(PATHS[t.tree]){(path[t.tree]??=new Map()).set(t.name,t)}
+ }
+ const named=n=>b.lists.find(l=>l.name===n);
+ const extras={};
+ for(const n of ['Nen','Important npcs (W.I.P)','Crafting Recipes','Mobs','Clans','Fighting Styles','Factions (W.I.P)','Global Events','Map','Armor','Crafted Weapons','Crafted Armor','Crafted Accessories','Threshold talents']){
+  const l=named(n);if(l)extras[n]=listCards(l.id).filter(c=>!/^-+$/.test(c.name));
+ }
+ const tradeIntro={};for(const k of Object.keys(trade)){const l=named('Trade Talents-'+k.toUpperCase());const i=l&&listCards(l.id).find(c=>/^How /.test(c.name));if(i)tradeIntro[k]=i.desc}
+ return {path:Object.fromEntries(Object.entries(path).map(([k,v])=>[k,[...v.values()]])),gear,monster,neutral,apex:Object.values(apex),cls,sub,hatsu,trade,tradeIntro,extras,all};
+}
+
+const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.localeCompare(y.name));
+const rClass=r=>'r r-'+esc(r||'');
+function img(n){return IMGS.has(n)?`<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`:'<span>—</span>'}
+
+function table(rows,{withPath=false,notWith=true}={}){
+ if(!rows.length)return '<p class="note">Nothing here yet.</p>';
+ const anyNot=notWith&&rows.some(t=>t['Not with']);
+ const anyReq=rows.some(t=>t.Requires&&t.Requires!=='None');
+ return `<div class="scroll"><table class="stack sortable"><thead><tr><th>Card</th><th>Talent</th>${withPath?'<th>Path</th>':''}<th>Rarity</th>${anyReq?'<th>Requires</th>':''}<th>Effect</th>${anyNot?'<th>Not with</th>':''}</tr></thead><tbody>`+
+ rows.map(t=>`<tr><td class="card">${img(t.name)}</td><td class="name">${esc(t.name)}</td>${withPath?`<td>${PATHS[t.tree]?`<a href="#path-${slug(t.tree)}">${esc(t.tree)}</a>`:esc(t.tree)}</td>`:''}<td class="${rClass(t.Rarity)}">${esc(t.Rarity||'')}</td>${anyReq?`<td>${esc(t.Requires||'')}</td>`:''}<td>${esc(t.Effect)}</td>${anyNot?`<td>${esc(t['Not with']||'—')}</td>`:''}</tr>`).join('')+'</tbody></table></div>';
+}
+const md=s=>window.marked?marked.parse(String(s||'').replace(/https?:\/\/trello\.com\S*/g,'')):esc(s);
+
+// ---------- pages ----------
+function home(){
+ return `<div class="hero"><img src="images/banner.jpg" alt="Hunter Association, Yorknew Branch"><div><h1>Expedition Wiki</h1><p>Everything about EXPEDITION, the Roblox Hunter x Hunter RPG.</p></div></div>
+ <div class="btns"><a class="btn" style="background:#3b8a3e" href="https://www.roblox.com/games/75430526685555/EXPEDITION">Play the Game</a><a class="btn" style="background:#5865F2" href="https://discord.com/invite/expedition">Join the Discord</a></div>
+ <h2>Browse</h2><div class="grid">
+ ${[['talents','Talents','Every path, capstone and Exotic'],['classes','Classes','Class talent cards'],['subclasses','Subclasses','Predator, Wing and more'],['hatsu','Hatsu','Hatsu talent cards'],['trades','Trades','Fishing, Blacksmith, Gardener'],['gear','Gear Talents','Talents that roll on gear'],['monster','Monster Talents','Mob and boss talents'],['nen','Nen','How to unlock Nen and the trials'],['npcs','NPCs','Nadia, Ayame, Brannoc and more'],['crafting','Crafting','Schematics and recipes']]
+  .map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><small>${s}</small></a>`).join('')}
+ </div>`;
+}
+
+function talentsHub(){
+ const rows=STATS.map(st=>{
+  const pure=Object.keys(PATHS).filter(p=>PATHS[p][0]===st);
+  const hy=Object.keys(PATHS).filter(p=>PATHS[p][0].includes('/')&&PATHS[p][0].split('/').includes(st));
+  return `<div class="k">${st}</div><div class="chips">${pure.map(p=>`<a href="#path-${slug(p)}"><b>${p}</b></a>`).join('')} ${hy.map(p=>`<a href="#path-${slug(p)}">${p}</a> <small>(${PATHS[p][0].split('/').map(x=>AB[x]).join('/')})</small>`).join('')}</div>`;
+ }).join('');
+ return `<img class="emblem" src="images/emblem.gif" alt="">
+ <h1>Talents</h1>
+ <p><b>Talents</b> are passive cards that change how your character fights. You pick them from hands of cards as you level up, and most of them belong to a <b>path</b>.</p>
+ <h2>Paths by stat</h2><div class="statrow">${rows}</div>
+ <h2>Other talents</h2><div class="grid">${[['neutral','Neutral'],['apex','Apex'],['gear','Gear'],['monster','Monster'],['threshold','Threshold']].map(([h,t])=>`<a class="tile" href="#${h}"><b>${t}</b></a>`).join('')}</div>
+ <h2>How talents work</h2><ul>
+ <li>Every 5 levels you get hands of 3 cards and pick one card from each hand.</li>
+ <li>You can hold up to <b>20</b> talents. Class, subclass and hatsu cards don't use a slot.</li>
+ <li>A card only shows up if your <b>base stats</b> meet its requirement. Stat buffs from gear don't count.</li>
+ <li>Most talents are pure upside. Legendary, Exotic and Apex talents usually trade something away.</li></ul>
+ <h2>Paths</h2><ul>
+ <li>Own <b>3</b> talents from a path and its Legendary capstone is put into every hand until you take it.</li>
+ <li>The path's Exotic can only appear after you own its capstone.</li>
+ <li>Talents that hold up a capstone or Exotic are locked and can't be rerolled.</li>
+ <li><a href="#npcs">Ayame</a> can raise your odds of rolling a path you ask for.</li></ul>
+ <h2>Exclusions</h2><p>Some talents block each other ("Not with"). Owning one means the other never shows up. Rival capstones in the same stat block each other, so you commit to one path per stat.</p>
+ <h2>Limits</h2><ul>
+ <li>Talent damage bonuses on one hit soft-cap at +30% (half value after that) and hard-cap at +45%.</li>
+ <li>Talent damage reduction caps at <b>25%</b>.</li>
+ <li>Shrug-off chance from all sources caps at <b>60%</b>. A shrugged-off hit deals no damage at all, but stuns and knockback still apply.</li>
+ <li>Barriers cap at 20% of max HP.</li></ul>
+ <h2>Rerolling</h2><p><a href="#npcs">Nadia</a>, the Talent Appraiser, rerolls a talent for Jenny.</p>`;
+}
+
+function pathPage(name){
+ const ts=sortT(D.path[name]||[]);const [st,fl]=PATHS[name];
+ const cap=ts.find(t=>t.Rarity==='Legendary'),ex=ts.find(t=>t.Rarity==='Exotic');
+ return `<div class="crumbs"><a href="#talents">Talents</a> › ${esc(st.replace(/\//g,' + '))}</div>
+ <h1>${esc(name)} Path</h1><p class="flavor">"${esc(fl)}"</p>
+ <p>The <b>${esc(name)} Path</b> uses ${esc(st.split('/').join(' and '))}.${cap?` Its capstone is <b>${esc(cap.name)}</b>`:''}${ex?` and its Exotic is <b>${esc(ex.name)}</b>`:''}.</p>
+ ${cap?`<div class="note">Own 3 ${esc(name)} talents and <b>${esc(cap.name)}</b> is put into every hand until you take it.${ex?` Then <b>${esc(ex.name)}</b> can appear.`:''}</div>`:'<div class="note">Some of this path\'s talents haven\'t been documented yet.</div>'}
+ <h2>Talents</h2>${table(ts)}`;
+}
+
+function groupPage(title,map,kind,intro=''){
+ const keys=Object.keys(map).sort();
+ return `<h1>${title}</h1>${intro}
+ <div class="chips" style="margin-bottom:10px">${keys.map(k=>`<a href="#${kind}-${slug(k)}">${esc(k)}</a>`).join('')}</div>`+
+ keys.map(k=>`<h2 id="${kind}-${slug(k)}">${esc(k)}</h2>${table(sortT(map[k]),{notWith:false})}`).join('');
+}
+
+function listPage(title,rows,intro='',opts={}){return `<div class="crumbs"><a href="#talents">Talents</a></div><h1>${title}</h1>${intro}${table(sortT(rows),opts)}`}
+
+function mdPage(title,cards,intro=''){
+ if(!cards||!cards.length)return `<h1>${title}</h1><p class="note">Nothing here yet.</p>`;
+ return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`<div class="box md"><h3>${esc(c.name)}</h3>${md(c.desc)}</div>`).join('')}</div>`;
+}
+
+function more(){
+ const ex=Object.keys(D.extras).filter(k=>!['Nen','Important npcs (W.I.P)','Crafting Recipes','Threshold talents'].includes(k));
+ return `<h1>More</h1><div class="grid">${[['nen','Nen'],['npcs','NPCs'],['crafting','Crafting']].concat(ex.map(k=>['x-'+slug(k),k.replace(/\s*\(W\.I\.P\)/,'')])).map(([h,t])=>`<a class="tile" href="#${h}"><b>${esc(t)}</b></a>`).join('')}</div>`;
+}
+
+function search(q){
+ q=q.toLowerCase();const seen=new Set();
+ const hits=D.all.filter(t=>t.list!=='Talents-GEAR'&&(t.name+' '+t.Effect+' '+t.tree).toLowerCase().includes(q)&&!seen.has(t.name+t.tree)&&seen.add(t.name+t.tree));
+ return `<h1>Search: “${esc(q)}”</h1><p>${hits.length} result${hits.length===1?'':'s'}</p>${table(sortT(hits),{withPath:true})}`;
+}
+
+function route(){
+ if(!D)return;
+ const h=decodeURIComponent(location.hash.slice(1))||'home';
+ let html;
+ const pathName=Object.keys(PATHS).find(p=>'path-'+slug(p)===h);
+ const extra=Object.keys(D.extras).find(k=>'x-'+slug(k)===h);
+ if(pathName)html=pathPage(pathName);
+ else if(extra)html=mdPage(extra.replace(/\s*\(W\.I\.P\)/,''),D.extras[extra]);
+ else if(h.startsWith('search-'))html=search(h.slice(7).replace(/-/g,' '));
+ else switch(h){
+  case 'talents':html=talentsHub();break;
+  case 'classes':html=groupPage('Classes',D.cls,'class','<p>Class cards are free: they don\'t use a talent slot, and only work while you have that class.</p>');break;
+  case 'subclasses':html=groupPage('Subclasses',D.sub,'sub','<p>Subclass cards are free and only work while you have that subclass.</p>');break;
+  case 'hatsu':html=groupPage('Hatsu',D.hatsu,'hatsu','<p>Hatsu talents upgrade one hatsu. They don\'t use a talent slot.</p>');break;
+  case 'trades':html=groupPage('Trades',D.trade,'trade','<p>Pick a trade from <b>Brannoc</b>, the Toolwright. He gives you the tools you need to earn talents for it.</p>'+Object.entries(D.tradeIntro).map(([k,v])=>`<div class="note"><b>${esc(k)}:</b> ${esc(v.split('\n')[0])}</div>`).join(''));break;
+  case 'gear':html=listPage('Gear Talents',D.gear,'<p>Gear can roll a talent. It is active while you wear the gear. Some gear versions are slightly weaker than the normal talent.</p>');break;
+  case 'monster':html=listPage('Monster Talents',D.monster,'<p>Talents that only work against mobs, bosses, or outlaws, or that help you farm.</p>');break;
+  case 'neutral':html=listPage('Neutral Talents',D.neutral,'<p>Neutral talents need no stats and belong to no path.</p>');break;
+  case 'apex':html=listPage('Apex Talents',D.apex,'<p>Apex talents need very high stats and roll like Exotics. They have no path.</p>');break;
+  case 'threshold':html=mdPage('Threshold Talents',D.extras['Threshold talents']);break;
+  case 'nen':html=mdPage('Nen',D.extras['Nen']);break;
+  case 'npcs':html=mdPage('NPCs',D.extras['Important npcs (W.I.P)']);break;
+  case 'crafting':html=mdPage('Crafting',D.extras['Crafting Recipes']);break;
+  case 'more':html=more();break;
+  default:html=home();
+ }
+ app.innerHTML=html+`<p class="status">Live from Trello · loaded ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p>`;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ window.scrollTo(0,0);
+}
+
+// sortable tables + zoom
+document.addEventListener('click',e=>{
+ const th=e.target.closest('th');
+ if(th){const tb=th.closest('table'),i=[...th.parentNode.children].indexOf(th),body=tb.tBodies[0];
+  const dir=th.dataset.dir==='a'?'d':'a';th.dataset.dir=dir;
+  const key=r=>{const t=r.cells[i].textContent.trim();const o=ORD[t];return o!==undefined?o:t};
+  [...body.rows].sort((a,b)=>{const x=key(a),y=key(b);const c=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});return dir==='a'?c:-c}).forEach(r=>body.appendChild(r));return}
+ const im=e.target.closest('td.card img');const z=document.getElementById('zoom');
+ if(im){z.querySelector('img').src=im.src;z.style.display='grid';return}
+ if(e.target.closest('#zoom'))z.style.display='none';
+});
+const q=document.getElementById('q');let tmr;
+q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=q.value.trim();location.hash=v?'search-'+v.replace(/\s+/g,'-'):'talents'},250)});
+addEventListener('hashchange',route);
+
+Promise.all([
+ fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
+ fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[])
+]).then(([b,imgs])=>{IMGS=new Set(imgs);D=build(b);route()})
+ .catch(err=>{app.innerHTML=`<h1>Couldn't load the wiki</h1><p class="note">The data comes from the EXPEDITION Trello and it didn't load (${esc(err.message)}). Try refreshing.</p>`});
+}
+</script>
+</body>
+</html>
