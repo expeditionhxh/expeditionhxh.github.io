@@ -114,6 +114,14 @@ td.name{font-weight:600;white-space:nowrap}
 .haspic{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:16px;align-items:start}.haspic>*{grid-column:1/-1}
 .haspic>.side{grid-column:1}.haspic>.side .pic{width:100%;max-height:260px;object-fit:contain}.haspic>.main{grid-column:2}
 @media(max-width:640px){.haspic{display:block}.haspic>.side .pic{width:auto;max-height:200px}.moves{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:26px 0 6px}
+.tabs button{all:unset;cursor:pointer;padding:12px 16px;font-weight:600;font-size:16px;color:var(--dim);white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button:hover{color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.tabs button[aria-selected=true]{color:var(--acc2);border-color:var(--acc2)}
+.ph{margin:22px 0 12px}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pc{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink)}.pc:hover{border-color:var(--acc);text-decoration:none}
+.pc b{font:700 20px/1.1 Cinzel,serif}.pc em{color:#cfcac0;font-size:15px}.pc small{color:var(--dim);margin-top:auto}
+.st{display:flex;gap:6px;flex-wrap:wrap}.st i{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
+.s-Power{color:#e8776f}.s-Vigor{color:#6fc381}.s-Agility{color:#6db3ea}.s-Endurance{color:#e3b04b}.s-Wisdom{color:#b592ea}
 .tierbox .pic{max-height:90px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
@@ -256,17 +264,23 @@ function home(){
  </div>`;
 }
 
+let talTab='Power';
+const pathCard=p=>{const [st,fl]=PATHS[p],ts=D.path[p]||[],cap=ts.find(t=>t.Rarity==='Legendary'),ex=ts.find(t=>t.Rarity==='Exotic');
+ return `<a class="pc" href="#path-${slug(p)}"><b>${esc(p)}</b><span class="st">${st.split('/').map(x=>`<i class="s-${x}">${x}</i>`).join('')}</span><em>${esc(fl)}</em><small>${ts.length} talent${ts.length===1?'':'s'}${cap?` · Capstone: ${esc(cap.name)}`:''}${ex?` · Exotic: ${esc(ex.name)}`:''}</small></a>`};
+const pathGrid=(t,f)=>{const l=Object.keys(PATHS).filter(f);return l.length?`<h3 class="ph">${t}</h3><div class="pgrid">${l.map(pathCard).join('')}</div>`:''};
+const TALTABS=[...STATS,'Hybrid','Other','All'];
+function talPanel(t){
+ const n=p=>PATHS[p][0].split('/'),other=`<div class="pgrid">${[['neutral','Neutral','No stats needed, no path'],['apex','Apex','Need very high stats'],['gear','Gear','Roll on gear you wear'],['monster','Monster','For mobs, bosses and farming'],['threshold','Threshold','Unlocked by reaching a stat']].map(([h,a,b])=>`<a class="pc" href="#${h}"><b>${a}</b><em>${b}</em></a>`).join('')}</div>`;
+ if(STATS.includes(t))return pathGrid(`${t} only`,p=>PATHS[p][0]===t)+pathGrid(`${t} mixed with other stats`,p=>n(p).length>1&&n(p).includes(t));
+ if(t==='Hybrid')return pathGrid('Two stats',p=>n(p).length===2)+pathGrid('Three stats',p=>n(p).length===3);
+ if(t==='Other')return `<h3 class="ph">Talents without a path</h3>`+other;
+ return STATS.map(x=>pathGrid(x,p=>PATHS[p][0]===x)).join('')+talPanel('Hybrid')+talPanel('Other');
+}
 function talentsHub(){
- const rows=STATS.map(st=>{
-  const pure=Object.keys(PATHS).filter(p=>PATHS[p][0]===st);
-  const hy=Object.keys(PATHS).filter(p=>PATHS[p][0].includes('/')&&PATHS[p][0].split('/').includes(st));
-  return `<div class="k">${st}</div><div class="chips">${pure.map(p=>`<a href="#path-${slug(p)}"><b>${p}</b></a>`).join('')} ${hy.map(p=>`<a href="#path-${slug(p)}">${p}</a> <small>(${PATHS[p][0].split('/').map(x=>AB[x]).join('/')})</small>`).join('')}</div>`;
- }).join('');
  return `<img class="emblem" src="images/emblem.gif" alt="">
  <h1>Talents</h1>
  <p><b>Talents</b> are passive cards that change how your character fights. You pick them from hands of cards as you level up, and most of them belong to a <b>path</b>.</p>
- <h2>Paths by stat</h2><div class="statrow">${rows}</div>
- <h2>Other talents</h2><div class="grid">${[['neutral','Neutral'],['apex','Apex'],['gear','Gear'],['monster','Monster'],['threshold','Threshold']].map(([h,t])=>`<a class="tile" href="#${h}"><b>${t}</b></a>`).join('')}</div>
+ <div class="tabs" role="tablist" aria-label="Talent paths by stat">${TALTABS.map(t=>`<button role="tab" data-tab="${t}" aria-selected="${t===talTab}">${t}</button>`).join('')}</div><div id="talpanel" role="tabpanel">${talPanel(talTab)}</div>
  ${md(SITE.talentRules)}`;
 }
 
@@ -475,6 +489,8 @@ function route(){
 
 // sortable tables + zoom
 document.addEventListener('click',e=>{
+ const tb0=e.target.closest('[data-tab]');
+ if(tb0){talTab=tb0.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb0));document.getElementById('talpanel').innerHTML=talPanel(talTab);return}
  const th=e.target.closest('th');
  if(th){const tb=th.closest('table'),i=[...th.parentNode.children].indexOf(th),body=tb.tBodies[0];
   const dir=th.dataset.dir==='a'?'d':'a';th.dataset.dir=dir;
