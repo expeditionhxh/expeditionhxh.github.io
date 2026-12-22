@@ -89,6 +89,7 @@ td.name{font-weight:600;white-space:nowrap}
 .md p{margin:.4em 0}.md h3,.md h2{border:0;margin:.8em 0 .3em;font-size:18px}
 .md img{max-width:100%}
 .pic{display:block;max-width:100%;max-height:420px;border-radius:8px;margin:.4em 0;cursor:zoom-in}
+.tier{color:var(--accent,#d9b45a);margin:1.2em 0 .2em;font-size:20px}
 .clip{margin:.6em 0}.clip iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
@@ -173,7 +174,9 @@ function build(b){
   const l=named(n);if(l)extras[n]=listCards(l.id).filter(c=>!/^-+$/.test(c.name));
  }
  const tradeIntro={};for(const k of Object.keys(trade)){const l=named('Trade Talents-'+k.toUpperCase());const i=l&&listCards(l.id).find(c=>/^How /.test(c.name));if(i)tradeIntro[k]=i.desc}
- return {path:Object.fromEntries(Object.entries(path).map(([k,v])=>[k,[...v.values()]])),gear,monster,neutral,apex:Object.values(apex),cls,sub,hatsu,trade,tradeIntro,extras,all};
+ const info=n=>{const l=named(n);return l?listCards(l.id).filter(c=>!parse(c.desc).Category&&!/^-+$/.test(c.name.trim())):[]};
+ const INFO={};for(const n of ['Striker','Rouge','Ronin','Duelist','Ashura','Cloudstrider','Subclass','Hatsu'])INFO[n]=info(n);
+ return {INFO,path:Object.fromEntries(Object.entries(path).map(([k,v])=>[k,[...v.values()]])),gear,monster,neutral,apex:Object.values(apex),cls,sub,hatsu,trade,tradeIntro,extras,all};
 }
 
 const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.localeCompare(y.name));
@@ -241,6 +244,19 @@ function pathPage(name){
  <h2>Talents</h2>${table(ts)}`;
 }
 
+function infoPage(title,intro,lists,map,kind){
+ const used=new Set(),keyOf=n=>{const m=n.match(/\(([^)]+)\)\s*$/);const c=[n.trim(),m&&m[1].trim(),n.replace(/\s*\(.*$/,'').trim()].filter(Boolean);return c.find(k=>map[k]&&!used.has(k))};
+ const tbl=k=>{used.add(k);return `<h4 style="margin:.8em 0 .3em">Talents</h4>${table(sortT(map[k]),{notWith:false})}`};
+ const toc=[];let out='';
+ for(const [ln,label] of lists){const cards=D.INFO[ln]||[];if(label){out+=`<h2 id="${kind}-${slug(label)}">${esc(label)}</h2>`;toc.push(label)}
+  for(const c of cards){const head=!c.desc.trim()&&!(ATT[c.id]||[]).length;if(head){out+=`<h3 class="tier">${esc(c.name)}</h3>`;continue}
+   const k=keyOf(c.name);
+   out+=`<div class="box md" id="${kind}-${slug(c.name)}" style="margin:10px 0"><h3>${esc(c.name)}</h3>${pics(c.id)}${md(c.desc)}${k?tbl(k):''}</div>`;if(!label)toc.push(c.name)}
+  if(label&&map[label]&&!used.has(label))out+=tbl(label)}
+ const rest=Object.keys(map).filter(k=>!used.has(k)).sort();
+ for(const k of rest){out+=`<h2 id="${kind}-${slug(k)}">${esc(k)}</h2>${table(sortT(map[k]),{notWith:false})}`;toc.push(k)}
+ return `<h1>${title}</h1>${intro}<div class="chips" style="margin-bottom:10px">${toc.map(k=>`<a href="#" onclick="document.getElementById('${kind}-${slug(k)}')?.scrollIntoView();return false">${esc(k)}</a>`).join('')}</div>${out}`;
+}
 function groupPage(title,map,kind,intro=''){
  const keys=Object.keys(map).sort();
  return `<h1>${title}</h1>${intro}
@@ -277,9 +293,9 @@ function route(){
  else if(h.startsWith('search-'))html=search(h.slice(7).replace(/-/g,' '));
  else switch(h){
   case 'talents':html=talentsHub();break;
-  case 'classes':html=groupPage('Classes',D.cls,'class','<p>Class cards are free: they don\'t use a talent slot, and only work while you have that class.</p>');break;
-  case 'subclasses':html=groupPage('Subclasses',D.sub,'sub','<p>Subclass cards are free and only work while you have that subclass.</p>');break;
-  case 'hatsu':html=groupPage('Hatsu',D.hatsu,'hatsu','<p>Hatsu talents upgrade one hatsu. They don\'t use a talent slot.</p>');break;
+  case 'classes':html=infoPage('Classes','<p>Class cards are free: they don\'t use a talent slot, and only work while you have that class.</p>',[['Striker','Striker'],['Rouge','Rogue'],['Ronin','Ronin'],['Duelist','Duelist'],['Ashura','Ashura'],['Cloudstrider','Cloudstrider']],D.cls,'class');break;
+  case 'subclasses':html=infoPage('Subclasses','<p>Subclass cards are free and only work while you have that subclass.</p>',[['Subclass','']],D.sub,'sub');break;
+  case 'hatsu':html=infoPage('Hatsu','<p>Hatsu talents upgrade one hatsu. They don\'t use a talent slot.</p>',[['Hatsu','']],D.hatsu,'hatsu');break;
   case 'trades':html=groupPage('Trades',D.trade,'trade','<p>Pick a trade from <b>Brannoc</b>, the Toolwright. He gives you the tools you need to earn talents for it.</p>'+Object.entries(D.tradeIntro).map(([k,v])=>`<div class="note"><b>${esc(k)}:</b> ${esc(v.split('\n')[0])}</div>`).join(''));break;
   case 'gear':html=listPage('Gear Talents',D.gear,'<p>Gear can roll a talent. It is active while you wear the gear. Some gear versions are slightly weaker than the normal talent.</p>');break;
   case 'monster':html=listPage('Monster Talents',D.monster,'<p>Talents that only work against mobs, bosses, or outlaws, or that help you farm.</p>');break;
