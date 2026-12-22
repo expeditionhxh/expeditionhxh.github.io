@@ -110,6 +110,10 @@ td.name{font-weight:600;white-space:nowrap}
 .clip{margin:.6em 0}.clip iframe,.clip video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.play{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;place-items:center;width:100%;aspect-ratio:16/9;border-radius:8px;background:#0b0c0d}
 .play::before{content:'';position:absolute;inset:-20px;background:var(--art,none) center/cover;filter:blur(7px) brightness(.45)}.play span{position:relative;display:grid;place-items:center;width:52px;height:52px;padding-left:4px;border-radius:50%;background:#000a;border:2px solid #fff;color:#fff;font-size:20px}
 .play:hover span{background:var(--acc);border-color:var(--acc);color:#000}.play:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#player{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#000d;padding:16px;cursor:zoom-out}
+#player .pl{position:relative;cursor:default;width:min(1200px,94vw,calc((100vh - 150px)*16/9))}#player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+#player .x{all:unset;cursor:pointer;position:absolute;right:0;top:-44px;width:36px;height:36px;text-align:center;line-height:36px;border-radius:50%;background:var(--panel2);color:var(--ink);font-size:16px}#player .x:hover{background:var(--acc);color:#000}#player .x:focus-visible{outline:2px solid var(--acc)}
+#player .cp{padding:12px 4px 0;font-weight:600;text-align:center;max-height:80px;overflow:auto}
 .clip .cap{font-size:13px;opacity:.75;margin-top:2px}
 .moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6em 0}
 .move{background:#0003;border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.move .clip{margin:0 0 6px}
@@ -149,6 +153,7 @@ td.name{font-weight:600;white-space:nowrap}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center;padding:24px 16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<div id="player" role="dialog" aria-modal="true" aria-label="Clip"><div class="pl"><button class="x" aria-label="Close">✕</button><div class="fr"></div><div class="cp"></div></div></div>
 <div id="zoom" role="dialog" aria-label="Card image"><img alt=""></div>
 <footer>Fan-made wiki for <a href="https://www.roblox.com/games/75430526685555/EXPEDITION">EXPEDITION</a>. Data loads live from the official Trello. · <a href="https://discord.com/invite/expedition">Discord</a></footer>
 
@@ -554,13 +559,22 @@ function route(){
  if(el){el.classList.add('flash');const go=()=>el.scrollIntoView({block:'center'});go();setTimeout(go,500)}
 }
 
+// clips open large on top of the page; closing removes the player so it stops using memory
+let clipFrom=null;
+function openClip(b){
+ const p=document.getElementById('player'),src=b.dataset.src,f=document.createElement('iframe');
+ f.allow='autoplay;fullscreen';f.allowFullscreen=true;f.title='Clip';f.src=src.replace('autoplay=0','autoplay=1')+(/youtube/.test(src)?'?autoplay=1':'');
+ const m=b.closest('.move'),box=b.closest('.box');
+ const cap=m?[...m.children].filter(x=>!x.classList.contains('clip')).map(x=>x.textContent.trim()).join(' '):box?.querySelector('h3')?.textContent||'';
+ p.querySelector('.fr').replaceChildren(f);p.querySelector('.cp').textContent=cap;p.style.display='grid';document.body.style.overflow='hidden';clipFrom=b;p.querySelector('.x').focus();
+}
+function closeClip(){const p=document.getElementById('player');if(p.style.display!=='grid')return;p.style.display='none';p.querySelector('.fr').replaceChildren();document.body.style.overflow='';if(clipFrom?.isConnected)clipFrom.focus({preventScroll:true});clipFrom=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClip()});
 // sortable tables + zoom
 document.addEventListener('click',e=>{
  const pb=e.target.closest('.play');
- if(pb){
-  document.querySelectorAll('.clip iframe').forEach(f=>f._btn&&f.replaceWith(f._btn));
-  const f=document.createElement('iframe');f.allow='autoplay;fullscreen';f.allowFullscreen=true;f.title='Clip';f._btn=pb;
-  f.src=pb.dataset.src.replace('autoplay=0','autoplay=1')+(/youtube/.test(pb.dataset.src)?'?autoplay=1':'');pb.replaceWith(f);return}
+ if(pb){openClip(pb);return}
+ if(e.target.id==='player'||e.target.closest('#player .x')){closeClip();return}
  const tb0=e.target.closest('[data-tab]');
  if(tb0){talTab=tb0.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb0));document.getElementById('talpanel').innerHTML=talPanel(talTab);return}
  const th=e.target.closest('th');
@@ -587,7 +601,7 @@ sug.addEventListener('click',e=>{if(e.target.closest('a')){hideSug();q.value=''}
 q.addEventListener('keydown',e=>{const l=[...sug.querySelectorAll('a')];if(e.key==='Escape')return hideSug();
  if(/^Arrow(Up|Down)$/.test(e.key)&&l.length){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l.forEach((a,i)=>a.classList.toggle('sel',i===sel));l[sel].scrollIntoView({block:'nearest'})}
  if(e.key==='Enter'){e.preventDefault();if(sel>=0&&l[sel]){location.hash=l[sel].getAttribute('href');hideSug();q.value='';q.blur()}else goto(q.value.trim())}});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{closeClip();route()});
 
 Promise.all([
  fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
