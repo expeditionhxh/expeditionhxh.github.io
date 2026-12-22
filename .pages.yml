@@ -247,6 +247,29 @@ content:
       - { name: habits, label: How it fights, type: text }
       - { name: image, label: Picture, type: image, options: { media: images } }
 
+  - name: weapons
+    label: Weapons
+    description: Only the base stats, down to Critical. Leave out the bonus pips under it.
+    type: file
+    path: content/weapons.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: rarity, label: Rarity, type: string }
+      - { name: class, label: Weapon class, type: select, options: { values: [Fist, Light, Medium, Heavy] } }
+      - { name: type, label: Type, description: "Blunt, Slash...", type: string }
+      - { name: damage, label: Damage, type: number }
+      - { name: hitSpeed, label: Hit speed, type: string }
+      - { name: posture, label: Posture damage, type: number }
+      - { name: critical, label: Critical, type: string }
+      - { name: requires, label: Requires, type: string }
+      - { name: value, label: Jenny value, type: number }
+      - { name: source, label: How to get it, type: string }
+      - { name: image, label: Picture, type: image, options: { media: images } }
+
   - name: quests
     label: Quests
     description: NPC quests are added from the NPCs form by themselves. Use this for trials and other quests.
