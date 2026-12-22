@@ -420,7 +420,7 @@ function mobPage(){
   ${m.notes?`<p>${esc(m.notes)}</p>`:''}${m.habits?`<p><b>How it fights:</b> ${esc(m.habits)}</p>`:''}
   ${use.length?`<details><summary>Used in ${use.length} recipe${use.length===1?'':'s'}</summary><p>${use.map(c=>`<a href="#${c.h}">${esc(c.n.replace(/^Lv \d+ - /,''))}</a>`).join(', ')}</p></details>`:''}</div>`};
  const have=new Set(MOBS.map(m=>key(m.name))),rest=(D.extras.Mobs||[]).filter(c=>!have.has(key(c.name)));
- return `<h1>Mobs</h1><p>Mobs also drop <a href="#crafting">schematics</a>. Each one has its own set, and the rarer ones usually come from rarer mobs.</p><div class="cards">${MOBS.map(box).join('')}${rest.map(c=>cardBox(c)).join('')}</div>`;
+ return `<h1>Mobs</h1><p>Mobs also drop <a href="#crafting">schematics</a>. Each one has its own set, and the rarer ones usually come from rarer mobs.</p><div class="cards">${[...MOBS].sort((a,b)=>(+a.threat||9)-(+b.threat||9)).map(box).join('')}${rest.map(c=>cardBox(c)).join('')}</div>`;
 }
 // ---------- quests: NPC quests are added by themselves ----------
 function questRows(){
