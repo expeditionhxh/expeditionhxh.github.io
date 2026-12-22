@@ -107,7 +107,10 @@ td.name{font-weight:600;white-space:nowrap}
 .md img{max-width:100%}
 .pic{display:block;max-width:100%;max-height:300px;border-radius:8px;margin:.4em 0;cursor:zoom-in}
 .tier{color:var(--accent,#d9b45a);margin:1.2em 0 .2em;font-size:20px}
-.clip{margin:.6em 0}.clip iframe,.clip video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
+.clip{margin:.6em 0}.clip iframe,.clip video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.play{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;place-items:center;width:100%;aspect-ratio:16/9;border-radius:8px;background:#0b0c0d}
+.play::before{content:'';position:absolute;inset:-20px;background:var(--art,none) center/cover;filter:blur(7px) brightness(.45)}.play span{position:relative;display:grid;place-items:center;width:52px;height:52px;padding-left:4px;border-radius:50%;background:#000a;border:2px solid #fff;color:#fff;font-size:20px}
+.play:hover span{background:var(--acc);border-color:var(--acc);color:#000}.play:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
 .moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6em 0}
 .move{background:#0003;border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.move .clip{margin:0 0 6px}
 .move :is(h1,h2,h3,h4,h5,p){font-size:14px;font-weight:400;line-height:1.4;margin:0 0 .3em;border:0}
@@ -236,12 +239,14 @@ function build(b){
 
 const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.localeCompare(y.name));
 const rClass=r=>'r r-'+esc(r||'');
+// clips are only a button until clicked: a loaded player costs far more memory than the rest of the page
+const playBtn=x=>`<button class="play" data-src="${esc(x)}" aria-label="Play clip"><span>▶</span></button>`;
 function vid(u){u=String(u).trim();let m;
- const f=x=>`<div class="clip"><iframe src="${esc(x)}" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+ const f=x=>`<div class="clip">${playBtn(x)}</div>`;
  if(m=u.match(/medal\.tv\/.*?clips?\/([\w-]+)/))return f(`https://medal.tv/clip/${m[1]}?autoplay=0&muted=1&loop=0`);
  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/))return f(`https://www.youtube.com/embed/${m[1]}`);
  if(m=u.match(/streamable\.com\/(?:e\/)?(\w+)/))return f(`https://streamable.com/e/${m[1]}`);
- if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u))return `<div class="clip"><video src="${esc(u)}" controls preload="metadata" playsinline></video></div>`;
+ if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u))return `<div class="clip"><video src="${esc(u)}" controls preload="none" playsinline></video></div>`;
  return /^https?:/.test(u)?`<p><a href="${esc(u)}">${esc(u)}</a></p>`:''}
 const pic=u=>`<img class="pic" loading="lazy" src="${esc(u)}" alt="">`;
 const media=e=>arr(e.images).map(pic).join('')+md(e.text)+arr(e.videoLinks).concat(arr(e.videoFiles)).map(vid).join('');
@@ -252,7 +257,7 @@ const inText=d=>[...String(d||'').matchAll(/!\[[^\]]*\]\(https?:\/\/trello\.com\
 const fixPics=d=>String(d||'').replace(/!\[[^\]]*\]\((https?:\/\/trello\.com[^)]*)\)/g,(m,u)=>{const i=(u.match(/attachments\/(\w+)/)||[])[1];return i&&ALLATT.has(i)?`\n\n<img class="pic" loading="lazy" src="images/trello/${i}.webp" alt="">\n\n`:''}).replace(/\[([^\]]*)\]\(https?:\/\/trello\.com[^)]*\)/g,'');
 function cover(c){const o=arr(PIC[key(c.name)]?.images)[0]||arr(c.images)[0];if(o)return o;const a=(ATT[c.id]||[])[0];if(a)return `images/trello/${a}.webp`;return IMGS.has(c.name)?`images/${encodeURIComponent(c.name)}.png`:''}
 function pics(c){const id=c.id,o=PIC[key(c.name)],v=o?arr(o.videoLinks).concat(arr(o.videoFiles)).map(vid).join(''):'';if(o&&arr(o.images).length)return o.images.filter(Boolean).map(pic).join('')+v;const own=inText(c.desc);if(!(ATT[id]||[]).length&&IMGS.has(c.name))return `<img class="pic" loading="lazy" src="images/${encodeURIComponent(c.name)}.png" alt="${esc(c.name)}">`+v;return (ATT[id]||[]).filter(a=>!own.includes(a)).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')+v}
-function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)(?:\s+\"[^\"]*\")?\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip"><iframe src="https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
+function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)(?:\s+\"[^\"]*\")?\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip">${playBtn(`https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0`)}${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
 
 function table(rows,{withPath=false,notWith=true}={}){
  if(!rows.length)return '<p class="note">Nothing here yet.</p>';
@@ -463,6 +468,7 @@ function compact(root){
   if(/\(\d+%\)\s*$/.test(box.firstElementChild?.textContent||''))box.classList.add('tierbox');
   // Trello headings used for whole sentences read better as normal text
   for(const x of box.querySelectorAll('h1,h2,h3,h4,h5'))if(x!==box.firstElementChild&&x.textContent.length>55)x.classList.add('txt');
+  const art=box.querySelector('img.pic')?.getAttribute('src');if(art)box.querySelectorAll('.play').forEach(b=>b.style.setProperty('--art',`url("${art}")`));
   const clips=[...box.children].filter(x=>x.classList.contains('clip'));
   if(box.parentElement.classList.contains('cards')&&(clips.length||box.textContent.length>900))box.classList.add('full');
   if(clips.length===1){
@@ -550,6 +556,11 @@ function route(){
 
 // sortable tables + zoom
 document.addEventListener('click',e=>{
+ const pb=e.target.closest('.play');
+ if(pb){
+  document.querySelectorAll('.clip iframe').forEach(f=>f._btn&&f.replaceWith(f._btn));
+  const f=document.createElement('iframe');f.allow='autoplay;fullscreen';f.allowFullscreen=true;f.title='Clip';f._btn=pb;
+  f.src=pb.dataset.src.replace('autoplay=0','autoplay=1')+(/youtube/.test(pb.dataset.src)?'?autoplay=1':'');pb.replaceWith(f);return}
  const tb0=e.target.closest('[data-tab]');
  if(tb0){talTab=tb0.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb0));document.getElementById('talpanel').innerHTML=talPanel(talTab);return}
  const th=e.target.closest('th');
