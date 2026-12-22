@@ -259,8 +259,8 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: rarity, label: Rarity, type: string }
-      - { name: class, label: Weapon class, type: select, options: { values: [Fist, Light, Medium, Heavy] } }
-      - { name: type, label: Type, description: "Blunt, Slash...", type: string }
+      - { name: class, label: Weapon type, description: "This is the tab it goes under, like Fist, Sword, Axe or Greatsword", type: string, required: true }
+      - { name: type, label: Damage type, description: "Blunt, Slash...", type: string }
       - { name: damage, label: Damage, type: number }
       - { name: hitSpeed, label: Hit speed, type: string }
       - { name: posture, label: Posture damage, type: number }
@@ -269,6 +269,8 @@ content:
       - { name: value, label: Jenny value, type: number }
       - { name: source, label: How to get it, type: string }
       - { name: image, label: Picture, type: image, options: { media: images } }
+      - { name: video, label: Attack video, description: "A Medal link, or the path of an uploaded mp4 like /videos/uploads/sword.mp4", type: string }
+      - { name: poster, label: Attack video still picture (optional), type: image, options: { media: images } }
 
   - name: quests
     label: Quests
