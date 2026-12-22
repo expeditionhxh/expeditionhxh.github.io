@@ -49,7 +49,7 @@ content:
             - { value: nen, label: "Nen" }
             - { value: npcs, label: "NPCs" }
             - { value: crafting, label: "Crafting" }
-            - { value: x-mercy-wrath, label: "Mercy/Wrath" }
+            - { value: x-omen, label: "Omen" }
             - { value: x-mobs, label: "Mobs" }
             - { value: x-clans, label: "Clans" }
             - { value: x-fighting-styles, label: "Fighting Styles" }
