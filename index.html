@@ -170,7 +170,7 @@ const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
 const ORD={Common:0,Rare:1,Legendary:2,Exotic:3};
 
-let D=null, IMGS=new Set(), ATT={}, ALLATT=new Set(), ITEMS={}, INDEX=[], SITE={}, ENTRIES=[], PAGES=[], PIC={};
+let D=null, IMGS=new Set(), ATT={}, ALLATT=new Set(), CARDS=new Set(), ITEMS={}, INDEX=[], SITE={}, ENTRIES=[], PAGES=[], PIC={};
 const key=n=>String(n||'').trim().toLowerCase();
 const arr=v=>(Array.isArray(v)?v:v?[v]:[]).filter(Boolean);
 
@@ -183,7 +183,8 @@ function addTalents(b,ts){
  ts.forEach((t,i)=>{const w=String(t.belongsTo||'').trim(),k=t.kind||'Neutral',one=x=>String(x||'').replace(/\s*\n\s*/g,' ').trim();
   const cat=k==='Path'?`Path (${Object.keys(PATHS).find(p=>key(p)===key(w))||w})`:k==='Apex'?'Path (Apex)':k==='Trade'?(w[0]||'').toUpperCase()+w.slice(1).toLowerCase():['Class','Subclass','Hatsu'].includes(k)?`${k} (${w})`:k;
   if(arr(t.images).length&&!PIC[key(t.name)])PIC[key(t.name)]={images:arr(t.images)};
-  b.cards.push({id:'cms'+i,idList:k==='Gear'?gearId||'cmsg':'cms',name:t.name,pos:1e15+i,idLabels:[],desc:`Rarity: ${t.rarity||'Common'}\n\nCategory: ${cat}\n\nEffect: ${one(t.effect)}`+(t.requires?`\n\nRequires: ${one(t.requires)}`:'')+(t.notWith?`\n\nNot with: ${one(t.notWith)}`:'')})});
+  if(k!=='Gear'&&b.cards.some(c=>key(c.name)===key(t.name)&&parse(c.desc).Category===cat))return;
+  b.cards.push({id:'cms'+i,idList:k==='Gear'?gearId||'cmsg':'cms',name:t.name,pos:1e15+i,idLabels:[],desc:`${['Class','Subclass','Hatsu','Trade'].includes(k)?'':`Rarity: ${t.rarity||'Common'}\n\n`}Category: ${cat}\n\nEffect: ${one(t.effect)}`+(t.requires?`\n\nRequires: ${one(t.requires)}`:'')+(t.notWith?`\n\nNot with: ${one(t.notWith)}`:'')})});
 }
 function build(b){
  const L=Object.fromEntries(b.lists.map(l=>[l.id,l]));
@@ -236,7 +237,7 @@ function vid(u){u=String(u).trim();let m;
 const pic=u=>`<img class="pic" loading="lazy" src="${esc(u)}" alt="">`;
 const media=e=>arr(e.images).map(pic).join('')+md(e.text)+arr(e.videoLinks).concat(arr(e.videoFiles)).map(vid).join('');
 const entryBox=e=>`<div class="box md" data-a="${slug(e.title||'')}" style="margin:10px 0">${e.title?`<h3>${esc(e.title)}</h3>`:''}${media(e)}</div>`;
-function img(n,id,tree){if(IMGS.has(`${n} (${tree})`))n=`${n} (${tree})`;const o=arr(PIC[key(n)]?.images)[0];if(o)return `<img loading="lazy" src="${esc(o)}" alt="${esc(n)} card">`;if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:''}
+function img(n,id,tree){const q=`${n} (${tree})`,own=!arr(PIC[key(n)]?.images).length&&(CARDS.has(q)?q:!IMGS.has(q)&&CARDS.has(n)?n:'');if(own)return `<img loading="lazy" src="images/cards/${slug(own)}.webp" alt="${esc(n)} card">`;if(IMGS.has(q))n=q;const o=arr(PIC[key(n)]?.images)[0];if(o)return `<img loading="lazy" src="${esc(o)}" alt="${esc(n)} card">`;if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:''}
 // pictures pasted inside a Trello description point at Trello; use the site's own copy
 const inText=d=>[...String(d||'').matchAll(/!\[[^\]]*\]\(https?:\/\/trello\.com\/\S*?attachments\/(\w+)[^)]*\)/g)].map(m=>m[1]);
 const fixPics=d=>String(d||'').replace(/!\[[^\]]*\]\((https?:\/\/trello\.com[^)]*)\)/g,(m,u)=>{const i=(u.match(/attachments\/(\w+)/)||[])[1];return i&&ALLATT.has(i)?`\n\n<img class="pic" loading="lazy" src="images/trello/${i}.webp" alt="">\n\n`:''}).replace(/\[([^\]]*)\]\(https?:\/\/trello\.com[^)]*\)/g,'');
@@ -521,8 +522,9 @@ Promise.all([
  fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
  fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
  fetch('images/trello/attachments.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
- ...['site','paths','entries','pictures','pages','talents'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))
-]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents])=>{
+ ...['site','paths','entries','pictures','pages','talents'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)),
+ fetch('images/cards/list.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
+]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents,cards])=>{CARDS=new Set(cards);
  SITE=site||{};ENTRIES=arr(entries);PAGES=arr(pages).filter(p=>p.title);
  for(const x of arr(pictures))if(x.card)PIC[key(x.card)]=x;
  if(arr(paths).length)PATHS=Object.fromEntries(paths.filter(p=>p.name).map(p=>[p.name,[arr(p.stats).join('/'),p.flavor||'']]));
