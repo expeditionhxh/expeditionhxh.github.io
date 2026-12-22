@@ -183,7 +183,7 @@ const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.
 const rClass=r=>'r r-'+esc(r||'');
 function img(n,id){if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:'<span>—</span>'}
 function pics(id){return (ATT[id]||[]).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')}
-function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip"><iframe src="https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
+function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)(?:\s+\"[^\"]*\")?\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip"><iframe src="https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
 
 function table(rows,{withPath=false,notWith=true}={}){
  if(!rows.length)return '<p class="note">Nothing here yet.</p>';
