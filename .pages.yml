@@ -437,6 +437,6 @@ content:
           multiple: true
           values: [Power, Vigor, Agility, Endurance, Wisdom]
       - name: flavor
-        label: Quote
+        label: Short description
         type: string
 
