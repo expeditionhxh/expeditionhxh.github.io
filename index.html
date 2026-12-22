@@ -127,6 +127,10 @@ td.name{font-weight:600;white-space:nowrap}
 .dlg{display:flow-root;max-width:820px}.dlg blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 8px 8px 0}
 .dlg details{margin:10px 0}.dlg summary{cursor:pointer;font-weight:600;color:var(--acc2);padding:4px 0}.dlg details>div{margin-left:9px;padding-left:18px;border-left:1px solid var(--line)}.dlg .opt{margin:8px 0;padding-left:16px;font-weight:600;color:var(--acc2)}.dlg i{color:var(--dim);font-weight:500}
 @media(max-width:640px){.ibox{float:none;width:auto;margin:0 0 18px}}
+.mob .pic{width:100%;height:230px;object-fit:contain;background:#dfdbbd;border-radius:8px}.mob table{width:100%;border-collapse:collapse;font-size:14px;border:0;margin:8px 0}.mob th,.mob td{padding:5px 0;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;background:none}.mob th{width:70px;color:var(--dim);cursor:default}.mob p{margin:.6em 0;font-size:15px}.mob details{font-size:14px}.mob summary{cursor:pointer;color:var(--acc2);font-weight:600}
+.threat{color:#d9483b;letter-spacing:2px}.threat i{font-style:normal;color:var(--line)}
+.md table{border-collapse:collapse;margin:.8em 0}.md th,.md td{border:1px solid var(--line);padding:7px 12px;text-align:left}.md ul{margin:.5em 0}.box.md>h2{margin-top:1.4em;font-size:22px}.guide{max-width:820px}
+.qt td:nth-child(3){min-width:240px}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:26px 0 6px}
 .tabs button{all:unset;cursor:pointer;padding:12px 16px;font-weight:600;font-size:16px;color:var(--dim);white-space:nowrap;border-bottom:3px solid transparent}
 .tabs button:hover{color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.tabs button[aria-selected=true]{color:var(--acc2);border-color:var(--acc2)}
@@ -187,7 +191,7 @@ const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
 const ORD={Common:0,Rare:1,Legendary:2,Exotic:3};
 
-let D=null, IMGS=new Set(), ATT={}, ALLATT=new Set(), CARDS=new Set(), ITEMS={}, INDEX=[], NPCJ=[], NPCS=[], SITE={}, ENTRIES=[], PAGES=[], PIC={};
+let D=null, IMGS=new Set(), ATT={}, ALLATT=new Set(), CARDS=new Set(), ITEMS={}, INDEX=[], NPCJ=[], NPCS=[], MOBS=[], QUESTS=[], SITE={}, ENTRIES=[], PAGES=[], PIC={};
 const key=n=>String(n||'').trim().toLowerCase();
 const arr=v=>(Array.isArray(v)?v:v?[v]:[]).filter(Boolean);
 
@@ -279,7 +283,7 @@ function home(){
  return `<div class="hero"><img src="${esc(SITE.banner)}" alt=""><div><h1>Expedition Wiki</h1><p>${esc(SITE.tagline)}</p></div></div>${SITE.announcement?`<div class="note md">${md(SITE.announcement)}</div>`:''}
  <div class="btns"><a class="btn" style="background:#3b8a3e" href="${esc(SITE.playUrl)}">Play the Game</a><a class="btn" style="background:#5865F2" href="${esc(SITE.discordUrl)}">Join the Discord</a></div>
  <h2>Browse</h2><div class="grid">
- ${[['talents','Talents','Every path, capstone and Exotic'],['classes','Classes','Class talent cards'],['subclasses','Subclasses','Predator, Wing and more'],['hatsu','Hatsu','Hatsu talent cards'],['trades','Trades','Fishing, Blacksmith, Gardener and more'],['gear','Gear Talents','Talents that roll on gear'],['monster','Monster Talents','Mob and boss talents'],['nen','Nen','How to unlock Nen and the trials'],['npcs','NPCs','Nadia, Ayame, Brannoc and more'],['crafting','Crafting','Schematics and recipes'],['x-mobs','Mobs','Every mob and where to find it'],['more','All pages','Everything on the wiki']]
+ ${[...PAGES.filter(p=>/beginner/i.test(p.title)).map(p=>['p-'+slug(p.title),p.title,'Start here if you\'re new']),['quests','Quests','Every quest and trial'],['talents','Talents','Every path, capstone and Exotic'],['classes','Classes','Class talent cards'],['subclasses','Subclasses','Predator, Wing and more'],['hatsu','Hatsu','Hatsu talent cards'],['trades','Trades','Fishing, Blacksmith, Gardener and more'],['gear','Gear Talents','Talents that roll on gear'],['monster','Monster Talents','Mob and boss talents'],['nen','Nen','How to unlock Nen and the trials'],['npcs','NPCs','Nadia, Ayame, Brannoc and more'],['crafting','Crafting','Schematics and recipes'],['x-mobs','Mobs','Every mob and where to find it'],['more','All pages','Everything on the wiki']]
   .map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><small>${s}</small></a>`).join('')}
  </div>`;
 }
@@ -405,6 +409,32 @@ function npcPage(n){
  <div style="clear:both"></div>${navbox('NPCs',npcGroups().map(([t,l])=>[t,l.map(x=>[x.href,x.name])]),n.href)}`;
 }
 
+// ---------- mobs ----------
+const inline=t=>window.marked?marked.parseInline(String(t||'')):esc(t);
+function mobPage(){
+ const crafted=Object.keys(D.extras).filter(k=>/^Craft(ed|ing)/.test(k)).flatMap(k=>D.extras[k].map(c=>({n:c.name,h:routeOf(k)+'~'+slug(c.name),d:c.desc.toLowerCase()})));
+ const box=m=>{const n=Math.max(0,Math.min(5,+m.threat||0)),dr=arr(m.drops),use=crafted.filter(c=>dr.some(x=>c.d.includes(x.toLowerCase())));
+  const row=(a,b)=>b?`<tr><th>${a}</th><td>${b}</td></tr>`:'';
+  return `<div class="box mob" data-a="${slug(m.name)}"><h3>${esc(m.name)}</h3>${m.image?`<img class="pic" loading="lazy" src="${esc(m.image)}" alt="${esc(m.name)}">`:''}
+  <table>${row('Type',esc(m.type))}${row('Threat',n?`<span class="threat" role="img" aria-label="${n} out of 5">${'◆'.repeat(n)}<i>${'◆'.repeat(5-n)}</i></span>`:'')}${row('Found',esc(m.found))}${row('Drops',dr.length?dr.map(esc).join(', '):'Nothing')}</table>
+  ${m.notes?`<p>${esc(m.notes)}</p>`:''}${m.habits?`<p><b>How it fights:</b> ${esc(m.habits)}</p>`:''}
+  ${use.length?`<details><summary>Used in ${use.length} recipe${use.length===1?'':'s'}</summary><p>${use.map(c=>`<a href="#${c.h}">${esc(c.n.replace(/^Lv \d+ - /,''))}</a>`).join(', ')}</p></details>`:''}</div>`};
+ const have=new Set(MOBS.map(m=>key(m.name))),rest=(D.extras.Mobs||[]).filter(c=>!have.has(key(c.name)));
+ return `<h1>Mobs</h1><p>Mobs also drop <a href="#crafting">schematics</a>. Each one has its own set, and the rarer ones usually come from rarer mobs.</p><div class="cards">${MOBS.map(box).join('')}${rest.map(c=>cardBox(c)).join('')}</div>`;
+}
+// ---------- quests: NPC quests are added by themselves ----------
+function questRows(){
+ const r=QUESTS.map(q=>({...q}));
+ for(const n of NPCS)if(n.j?.quest)r.push({name:n.j.questName||n.name+(/s$/.test(n.name)?"'":"'s")+' quest',section:n.j.omen?n.j.omen+' Omen quests':'NPC quests',giver:n.name,todo:n.j.quest,needs:n.j.needs,reward:[n.j.rewards,n.j.omen==='Positive'?'Raises your reputation':n.j.omen==='Negative'?'Lowers your reputation':''].filter(Boolean).join('. ')});
+ return r;
+}
+function questPage(){
+ const g={};for(const q of questRows())(g[q.section||'NPC quests']??=[]).push(q);
+ const who=n=>{const p=NPCS.find(x=>key(x.name)===key(n)||key(n).startsWith(key(x.name)+' ('));return p?`<a href="#${p.href}">${esc(n)}</a>`:esc(n||'')};
+ const order=['Positive Omen quests','Negative Omen quests','NPC quests'],keys=Object.keys(g).sort((a,b)=>(order.indexOf(a)+1||9)-(order.indexOf(b)+1||9));
+ return `<h1>Quests</h1><p>Every quest and trial on the wiki. More get added as they're documented.</p>`+keys.map(k=>`<h2>${esc(k)}</h2><div class="scroll"><table class="stack sortable qt"><thead><tr><th>Quest</th><th>Given by</th><th>What to do</th><th>Needs</th><th>Reward</th></tr></thead><tbody>${g[k].map(q=>`<tr data-a="${slug(q.name)}"><td class="name">${esc(q.name)}</td><td>${who(q.giver)}</td><td>${inline(q.todo)}</td><td>${esc(q.needs||'')}</td><td>${inline(q.reward)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+}
+
 // ---------- menus ----------
 const label=k=>k==='Expedition'?'Getting Started':k==='Important npcs (W.I.P)'?'NPCs':k.replace(/\s*\(W\.I\.P\)/,'');
 const routeOf=k=>({'Nen':'nen','Important npcs (W.I.P)':'npcs','Crafting Recipes':'crafting','Threshold talents':'threshold'}[k]||'x-'+slug(k));
@@ -415,7 +445,7 @@ function menus(){
  const L=l=>l.filter(k=>ex.includes(k)).map(k=>[routeOf(k),label(k)]);
  const pages=PAGES.map(p=>['p-'+slug(p.title),p.title]);
  return [
-  ['Guides',(L(guide)[0]||['more'])[0],[['',L(guide)],...(pages.length?[['More guides',pages]]:[])]],
+  ['Guides',(pages.find(p=>/beginner/i.test(p[1]))||L(guide)[0]||['more'])[0],[['',[...pages.filter(p=>/beginner/i.test(p[1])),...L(guide),['quests','Quests']]],...(pages.some(p=>!/beginner/i.test(p[1]))?[['More guides',pages.filter(p=>!/beginner/i.test(p[1]))]]:[])]],
   ['Talents','talents',[...STATS.map(st=>[st,pathLinks(p=>PATHS[p][0]===st)]),['Hybrid',pathLinks(p=>PATHS[p][0].split('/').length===2)],['Three stats',pathLinks(p=>PATHS[p][0].split('/').length===3)],['Other',OTHERT]]],
   ...['class','sub','hatsu','trade'].map(k=>[HUB[k][0],HUB[k][1],itemGroups(k).map(([t,l],i,a)=>[a.length>1?t:'',l])]),
   ['World','npcs',[['',L(ex.filter(k=>!guide.includes(k)&&!items.includes(k)&&k!=='Threshold talents'))]]],
@@ -439,7 +469,8 @@ function buildIndex(){
  for(const k in HUB)for(const i of ITEMS[k])tl(i.talents,i.href,i.title+' talent');
  tl(D.neutral,'neutral','Neutral talent');tl(D.apex,'apex','Apex talent');tl(D.monster,'monster','Monster talent');tl(D.gear,'gear','Gear talent');
  for(const n of NPCS)add(n.name,'NPC',n.href,[n.title,n.text,n.j?.about,n.j?.quest,n.j?.location,n.j?.omen?n.j.omen+' omen quest':'',...arr(n.j?.dialogue).map(d=>(d.choice||'')+' '+(d.text||'')),...(n.extra||[]).map(e=>e.text)].join(' '),n.img);
- for(const k in D.extras){add(label(k),'Page',routeOf(k));if(k===NPCLIST)continue;for(const c of D.extras[k])if(!/^-*$/.test(c.name.trim()))add(c.name,label(k),routeOf(k)+'~'+slug(c.name),c.desc,cover(c))}
+ for(const k in D.extras){add(label(k),'Page',routeOf(k));if(k===NPCLIST)continue;if(k==='Mobs'){const js=MOBS.map(m=>key(m.name));for(const m of MOBS)add(m.name,'Mob','x-mobs~'+slug(m.name),[m.type,m.found,arr(m.drops).join(' '),m.notes,m.habits].join(' '),m.image);for(const c of D.extras[k])if(!js.includes(key(c.name)))add(c.name,'Mob','x-mobs~'+slug(c.name),c.desc,cover(c));continue}for(const c of D.extras[k])if(!/^-*$/.test(c.name.trim()))add(c.name,label(k),routeOf(k)+'~'+slug(c.name),c.desc,cover(c))}
+ add('Quests','Page','quests');for(const q of questRows())add(q.name,'Quest','quests~'+slug(q.name),[q.giver,q.todo,q.needs,q.reward].join(' '));
  for(const e of ENTRIES)if(e.page!=='npcs'&&!Object.values(HUB).some(h=>h[1]===e.page))add(e.title,'Card',e.page+'~'+slug(e.title),e.text,arr(e.images)[0]);
  for(const p of PAGES){const h='p-'+slug(p.title);add(p.title,'Page',h,p.text,arr(p.images)[0]);for(const c of arr(p.cards))add(c.title||'',p.title,h+'~'+slug(c.title||''),c.text,arr(c.images)[0])}
  return X;
@@ -529,7 +560,8 @@ function route(){
  const extra=Object.keys(D.extras).find(k=>'x-'+slug(k)===h);
  const own=PAGES.find(p=>'p-'+slug(p.title)===h);
  if(pathName)html=pathPage(pathName);
- else if(own)html=`<h1>${esc(own.title)}</h1><div class="box md">${media(own)}</div>${arr(own.cards).map(entryBox).join('')}`;
+ else if(own)html=`<h1>${esc(own.title)}</h1><div class="box md guide">${media(own)}</div>${arr(own.cards).map(entryBox).join('')}`;
+ else if(h==='x-mobs')html=mobPage();
  else if(extra)html=mdPage(label(extra),D.extras[extra]);
  else if(item)html=itemPage(item);
  else if(person)html=npcPage(person);
@@ -547,6 +579,7 @@ function route(){
   case 'threshold':html=mdPage('Threshold Talents',D.extras['Threshold talents']);break;
   case 'nen':html=mdPage('Nen',D.extras['Nen']);break;
   case 'npcs':html=npcHub();break;
+  case 'quests':html=questPage();break;
   case 'crafting':html=mdPage('Crafting',D.extras['Crafting Recipes']);break;
   case 'more':html=more();break;
   default:html=home();
@@ -607,9 +640,9 @@ Promise.all([
  fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
  fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
  fetch('images/trello/attachments.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
- ...['site','paths','entries','pictures','pages','talents','npcs'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)),
+ ...['site','paths','entries','pictures','pages','talents','npcs','mobs','quests'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)),
  fetch('images/cards/list.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
-]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents,npcj,cards])=>{NPCJ=arr(npcj).filter(n=>n.name);CARDS=new Set(cards);
+]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents,npcj,mobs,quests,cards])=>{MOBS=arr(mobs).filter(m=>m.name);QUESTS=arr(quests).filter(q=>q.name);NPCJ=arr(npcj).filter(n=>n.name);CARDS=new Set(cards);
  SITE=site||{};ENTRIES=arr(entries).map(e=>e.page==='x-mercy-wrath'?{...e,page:'x-omen'}:e);PAGES=arr(pages).filter(p=>p.title);
  for(const x of arr(pictures))if(x.card)PIC[key(x.card)]=x;
  if(arr(paths).length)PATHS=Object.fromEntries(paths.filter(p=>p.name).map(p=>[p.name,[arr(p.stats).join('/'),p.flavor||'']]));
