@@ -90,7 +90,7 @@ td.name{font-weight:600;white-space:nowrap}
 .md img{max-width:100%}
 .pic{display:block;max-width:100%;max-height:420px;border-radius:8px;margin:.4em 0;cursor:zoom-in}
 .tier{color:var(--accent,#d9b45a);margin:1.2em 0 .2em;font-size:20px}
-.clip{margin:.6em 0}.clip iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
+.clip{margin:.6em 0}.clip iframe,.clip video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.clip .cap{font-size:13px;opacity:.75;margin-top:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .box h3{margin:0 0 .4em;font-size:18px}
@@ -118,7 +118,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 // Path info: stats and flavor lines
-const PATHS={
+let PATHS={
  Breaker:['Power','Guards were made to break.'],Warpath:['Power','Every knock feeds the next one.'],
  Bulwark:['Vigor','Let them hit the wall.'],Unbroken:['Vigor','Too stubborn to fall.'],
  Tempest:['Agility','Never where they swing.'],Razor:['Agility','A thousand small cuts.'],
@@ -138,7 +138,9 @@ const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
 const ORD={Common:0,Rare:1,Legendary:2,Exotic:3};
 
-let D=null, IMGS=new Set(), ATT={};
+let D=null, IMGS=new Set(), ATT={}, SITE={}, ENTRIES=[], PAGES=[], PIC={};
+const key=n=>String(n||'').trim().toLowerCase();
+const arr=v=>(Array.isArray(v)?v:v?[v]:[]).filter(Boolean);
 
 function parse(desc){const o={};for(const m of String(desc||'').matchAll(/^(Rarity|Category|Effect|Requires|Not with):\s*(.*)$/gm))o[m[1]]=m[2].trim();return o}
 
@@ -173,6 +175,8 @@ function build(b){
  for(const n of ['Nen','Important npcs (W.I.P)','Crafting Recipes','Mobs','Clans','Fighting Styles','Factions (W.I.P)','Global Events','Map','Armor','Crafted Weapons','Crafted Armor','Crafted Accessories','Threshold talents']){
   const l=named(n);if(l)extras[n]=listCards(l.id).filter(c=>!/^-+$/.test(c.name));
  }
+ const KNOWN=/^(talents?\b|trade talents|striker|rouge|rogue|ronin|duelist|ashura|cloudstrider|subclass|hatsu|expedition|credits)/i;
+ for(const l of b.lists)if(!extras[l.name]&&!KNOWN.test(l.name.trim())&&!all.some(t=>t.list===l.name)){const c=listCards(l.id).filter(c=>!/^-+$/.test(c.name));if(c.length)extras[l.name]=c}
  const tradeIntro={};for(const k of Object.keys(trade)){const l=named('Trade Talents-'+k.toUpperCase());const i=l&&listCards(l.id).find(c=>/^How /.test(c.name));if(i)tradeIntro[k]=i.desc}
  const info=n=>{const l=named(n);return l?listCards(l.id).filter(c=>!parse(c.desc).Category&&!/^-+$/.test(c.name.trim())):[]};
  const INFO={};for(const n of ['Striker','Rouge','Ronin','Duelist','Ashura','Cloudstrider','Subclass','Hatsu'])INFO[n]=info(n);
@@ -181,8 +185,18 @@ function build(b){
 
 const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.localeCompare(y.name));
 const rClass=r=>'r r-'+esc(r||'');
-function img(n,id){if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:'<span>—</span>'}
-function pics(id){return (ATT[id]||[]).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')}
+function vid(u){u=String(u).trim();let m;
+ const f=x=>`<div class="clip"><iframe src="${esc(x)}" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+ if(m=u.match(/medal\.tv\/.*?clips?\/([\w-]+)/))return f(`https://medal.tv/clip/${m[1]}?autoplay=0&muted=1&loop=0`);
+ if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/))return f(`https://www.youtube.com/embed/${m[1]}`);
+ if(m=u.match(/streamable\.com\/(?:e\/)?(\w+)/))return f(`https://streamable.com/e/${m[1]}`);
+ if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u))return `<div class="clip"><video src="${esc(u)}" controls preload="metadata" playsinline></video></div>`;
+ return /^https?:/.test(u)?`<p><a href="${esc(u)}">${esc(u)}</a></p>`:''}
+const pic=u=>`<img class="pic" loading="lazy" src="${esc(u)}" alt="">`;
+const media=e=>arr(e.images).map(pic).join('')+md(e.text)+arr(e.videoLinks).concat(arr(e.videoFiles)).map(vid).join('');
+const entryBox=e=>`<div class="box md" style="margin:10px 0">${e.title?`<h3>${esc(e.title)}</h3>`:''}${media(e)}</div>`;
+function img(n,id){const o=arr(PIC[key(n)]?.images)[0];if(o)return `<img loading="lazy" src="${esc(o)}" alt="${esc(n)} card">`;if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:'<span>—</span>'}
+function pics(c){const id=c.id,o=PIC[key(c.name)],v=o?arr(o.videoLinks).concat(arr(o.videoFiles)).map(vid).join(''):'';if(o&&arr(o.images).length)return o.images.filter(Boolean).map(pic).join('')+v;return (ATT[id]||[]).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')+v}
 function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)(?:\s+\"[^\"]*\")?\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip"><iframe src="https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
 
 function table(rows,{withPath=false,notWith=true}={}){
@@ -196,8 +210,8 @@ const md=s=>window.marked?marked.parse(medal(String(s||'').replace(/https?:\/\/t
 
 // ---------- pages ----------
 function home(){
- return `<div class="hero"><img src="images/banner.jpg" alt="Hunter Association, Yorknew Branch"><div><h1>Expedition Wiki</h1><p>Everything about EXPEDITION, the Roblox Hunter x Hunter RPG.</p></div></div>
- <div class="btns"><a class="btn" style="background:#3b8a3e" href="https://www.roblox.com/games/75430526685555/EXPEDITION">Play the Game</a><a class="btn" style="background:#5865F2" href="https://discord.com/invite/expedition">Join the Discord</a></div>
+ return `<div class="hero"><img src="${esc(SITE.banner)}" alt=""><div><h1>Expedition Wiki</h1><p>${esc(SITE.tagline)}</p></div></div>${SITE.announcement?`<div class="note md">${md(SITE.announcement)}</div>`:''}
+ <div class="btns"><a class="btn" style="background:#3b8a3e" href="${esc(SITE.playUrl)}">Play the Game</a><a class="btn" style="background:#5865F2" href="${esc(SITE.discordUrl)}">Join the Discord</a></div>
  <h2>Browse</h2><div class="grid">
  ${[['talents','Talents','Every path, capstone and Exotic'],['classes','Classes','Class talent cards'],['subclasses','Subclasses','Predator, Wing and more'],['hatsu','Hatsu','Hatsu talent cards'],['trades','Trades','Fishing, Blacksmith, Gardener'],['gear','Gear Talents','Talents that roll on gear'],['monster','Monster Talents','Mob and boss talents'],['nen','Nen','How to unlock Nen and the trials'],['npcs','NPCs','Nadia, Ayame, Brannoc and more'],['crafting','Crafting','Schematics and recipes']]
   .map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><small>${s}</small></a>`).join('')}
@@ -215,23 +229,7 @@ function talentsHub(){
  <p><b>Talents</b> are passive cards that change how your character fights. You pick them from hands of cards as you level up, and most of them belong to a <b>path</b>.</p>
  <h2>Paths by stat</h2><div class="statrow">${rows}</div>
  <h2>Other talents</h2><div class="grid">${[['neutral','Neutral'],['apex','Apex'],['gear','Gear'],['monster','Monster'],['threshold','Threshold']].map(([h,t])=>`<a class="tile" href="#${h}"><b>${t}</b></a>`).join('')}</div>
- <h2>How talents work</h2><ul>
- <li>Every 5 levels you get hands of 3 cards and pick one card from each hand.</li>
- <li>You can hold up to <b>20</b> talents. Class, subclass and hatsu cards don't use a slot.</li>
- <li>A card only shows up if your <b>base stats</b> meet its requirement. Stat buffs from gear don't count.</li>
- <li>Most talents are pure upside. Legendary, Exotic and Apex talents usually trade something away.</li></ul>
- <h2>Paths</h2><ul>
- <li>Own <b>3</b> talents from a path and its Legendary capstone is put into every hand until you take it.</li>
- <li>The path's Exotic can only appear after you own its capstone.</li>
- <li>Talents that hold up a capstone or Exotic are locked and can't be rerolled.</li>
- <li><a href="#npcs">Ayame</a> can raise your odds of rolling a path you ask for.</li></ul>
- <h2>Exclusions</h2><p>Some talents block each other ("Not with"). Owning one means the other never shows up. Rival capstones in the same stat block each other, so you commit to one path per stat.</p>
- <h2>Limits</h2><ul>
- <li>Talent damage bonuses on one hit soft-cap at +30% (half value after that) and hard-cap at +45%.</li>
- <li>Talent damage reduction caps at <b>25%</b>.</li>
- <li>Shrug-off chance from all sources caps at <b>60%</b>. A shrugged-off hit deals no damage at all, but stuns and knockback still apply.</li>
- <li>Barriers cap at 20% of max HP.</li></ul>
- <h2>Rerolling</h2><p><a href="#npcs">Nadia</a>, the Talent Appraiser, rerolls a talent for Jenny.</p>`;
+ ${md(SITE.talentRules)}`;
 }
 
 function pathPage(name){
@@ -251,7 +249,7 @@ function infoPage(title,intro,lists,map,kind){
  for(const [ln,label] of lists){const cards=D.INFO[ln]||[];if(label){out+=`<h2 id="${kind}-${slug(label)}">${esc(label)}</h2>`;toc.push(label)}
   for(const c of cards){const head=!c.desc.trim()&&!(ATT[c.id]||[]).length;if(head){out+=`<h3 class="tier">${esc(c.name)}</h3>`;continue}
    const k=keyOf(c.name);
-   out+=`<div class="box md" id="${kind}-${slug(c.name)}" style="margin:10px 0"><h3>${esc(c.name)}</h3>${pics(c.id)}${md(c.desc)}${k?tbl(k):''}</div>`;if(!label)toc.push(c.name)}
+   out+=`<div class="box md" id="${kind}-${slug(c.name)}" style="margin:10px 0"><h3>${esc(c.name)}</h3>${pics(c)}${md(c.desc)}${k?tbl(k):''}</div>`;if(!label)toc.push(c.name)}
   if(label&&map[label]&&!used.has(label))out+=tbl(label)}
  const rest=Object.keys(map).filter(k=>!used.has(k)).sort();
  for(const k of rest){out+=`<h2 id="${kind}-${slug(k)}">${esc(k)}</h2>${table(sortT(map[k]),{notWith:false})}`;toc.push(k)}
@@ -268,12 +266,12 @@ function listPage(title,rows,intro='',opts={}){return `<div class="crumbs"><a hr
 
 function mdPage(title,cards,intro=''){
  if(!cards||!cards.length)return `<h1>${title}</h1><p class="note">Nothing here yet.</p>`;
- return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`<div class="box md"><h3>${esc(c.name)}</h3>${pics(c.id)}${md(c.desc)}</div>`).join('')}</div>`;
+ return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`<div class="box md"><h3>${esc(c.name)}</h3>${pics(c)}${md(c.desc)}</div>`).join('')}</div>`;
 }
 
 function more(){
  const ex=Object.keys(D.extras).filter(k=>!['Nen','Important npcs (W.I.P)','Crafting Recipes','Threshold talents'].includes(k));
- return `<h1>More</h1><div class="grid">${[['nen','Nen'],['npcs','NPCs'],['crafting','Crafting']].concat(ex.map(k=>['x-'+slug(k),k.replace(/\s*\(W\.I\.P\)/,'')])).map(([h,t])=>`<a class="tile" href="#${h}"><b>${esc(t)}</b></a>`).join('')}</div>`;
+ return `<h1>More</h1><div class="grid">${[['nen','Nen'],['npcs','NPCs'],['crafting','Crafting']].concat(ex.map(k=>['x-'+slug(k),k.replace(/\s*\(W\.I\.P\)/,'')]),PAGES.map(p=>['p-'+slug(p.title),p.title])).map(([h,t])=>`<a class="tile" href="#${h}"><b>${esc(t)}</b></a>`).join('')}</div>`;
 }
 
 function search(q){
@@ -288,7 +286,9 @@ function route(){
  let html;
  const pathName=Object.keys(PATHS).find(p=>'path-'+slug(p)===h);
  const extra=Object.keys(D.extras).find(k=>'x-'+slug(k)===h);
+ const own=PAGES.find(p=>'p-'+slug(p.title)===h);
  if(pathName)html=pathPage(pathName);
+ else if(own)html=`<h1>${esc(own.title)}</h1><div class="md">${media(own)}</div>`;
  else if(extra)html=mdPage(extra.replace(/\s*\(W\.I\.P\)/,''),D.extras[extra]);
  else if(h.startsWith('search-'))html=search(h.slice(7).replace(/-/g,' '));
  else switch(h){
@@ -308,6 +308,7 @@ function route(){
   case 'more':html=more();break;
   default:html=home();
  }
+ html+=ENTRIES.filter(e=>e.page===h).map(entryBox).join('');
  app.innerHTML=html+`<p class="status">Live from Trello · loaded ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p>`;
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
  window.scrollTo(0,0);
@@ -331,8 +332,13 @@ addEventListener('hashchange',route);
 Promise.all([
  fetch(API).then(r=>{if(!r.ok)throw new Error('Trello '+r.status);return r.json()}),
  fetch('images/cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
- fetch('images/trello/attachments.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
-]).then(([b,imgs,att])=>{IMGS=new Set(imgs);ATT=att;D=build(b);route()})
+ fetch('images/trello/attachments.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+ ...['site','paths','entries','pictures','pages'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))
+]).then(([b,imgs,att,site,paths,entries,pictures,pages])=>{
+ SITE=site||{};ENTRIES=arr(entries);PAGES=arr(pages).filter(p=>p.title);
+ for(const x of arr(pictures))if(x.card)PIC[key(x.card)]=x;
+ if(arr(paths).length)PATHS=Object.fromEntries(paths.filter(p=>p.name).map(p=>[p.name,[arr(p.stats).join('/'),p.flavor||'']]));
+ IMGS=new Set(imgs);ATT=att;D=build(b);route()})
  .catch(err=>{app.innerHTML=`<h1>Couldn't load the wiki</h1><p class="note">The data comes from the EXPEDITION Trello and it didn't load (${esc(err.message)}). Try refreshing.</p>`});
 }
 </script>
