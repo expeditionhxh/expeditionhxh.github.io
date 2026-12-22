@@ -11,7 +11,7 @@
 :root{--bg:#121315;--panel:#1b1d21;--panel2:#23262b;--line:#30343a;--ink:#e6e3dc;--dim:#9a9a9a;--acc:#c9a14a;--acc2:#4fb3a9;
 --common:#a3a3a3;--rare:#5b9be0;--legendary:#e0b03a;--exotic:#e0534d;--apex:#b46ae0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
 h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .5em}
@@ -23,10 +23,33 @@ header{position:sticky;top:0;z-index:5;background:#0c0d0ef2;border-bottom:1px so
 .bar{max-width:1240px;margin:auto;display:flex;gap:16px;align-items:center;padding:10px 16px;flex-wrap:wrap}
 .logo{font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--ink);letter-spacing:.5px}
 .logo span{color:var(--acc)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--ink);padding:8px 10px;border-radius:6px;font-weight:500;font-size:15px}
+nav{display:flex;gap:2px}
+nav a{color:var(--ink);border-radius:6px;font-size:15px}
 nav a:hover,nav a.on{background:var(--panel2);text-decoration:none}
-#q{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 12px;font:16px Inter,sans-serif;width:220px}
+nav>a{padding:8px 10px;font-weight:500}
+.mi{position:relative;display:flex;align-items:center;border-radius:6px}.mi:hover,.mi.open{background:var(--panel2)}
+.mi>a{padding:8px 2px 8px 10px;font-weight:500}.mi>button{all:unset;cursor:pointer;padding:8px 8px 8px 4px;font-size:10px;color:var(--dim)}.mi>button:focus-visible{outline:2px solid var(--acc)}
+.drop{display:none;position:absolute;top:100%;left:0;background:var(--panel);border:1px solid var(--line);border-radius:0 8px 8px 8px;box-shadow:0 12px 30px #000a;padding:12px;gap:4px 20px;grid-auto-flow:column;width:max-content;max-width:min(92vw,900px);z-index:9}
+.mi.right .drop{left:auto;right:0}.mi:hover>.drop,.mi.open>.drop{display:grid}
+.drop b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px 4px}
+.drop a{display:block;padding:5px 8px;font-size:14px;min-width:120px}
+#burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:20px;padding:4px 12px;margin-left:auto}
+#sbox{position:relative;margin-left:auto}
+#sug{display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(380px,92vw);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px #000a;z-index:10}
+#sug a{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:7px 10px;color:var(--ink)}#sug a:hover,#sug a.sel{background:var(--panel2);text-decoration:none}
+#sug img,#sug i{width:44px;height:36px;object-fit:cover;border-radius:4px;background:#0004}#sug small,.res small{color:var(--dim)}#sug .all{display:block;color:var(--acc2);border-top:1px solid var(--line);text-align:center}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}
+.gal a{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink)}.gal a:hover{border-color:var(--acc);text-decoration:none}
+.gal .im{height:130px;background:#0b0c0d;display:grid;place-items:center;overflow:hidden}.gal img{width:100%;height:130px;object-fit:cover;object-position:50% 25%}.gal .im span{font:700 44px Cinzel,serif;color:var(--line)}
+.gal div:last-child{padding:9px 12px}.gal b{display:block}.gal small{color:var(--dim)}
+.navbox{border:1px solid var(--line);border-radius:8px;margin-top:36px;overflow:hidden}.navbox>b{display:block;background:var(--panel2);text-align:center;padding:7px}.navbox div{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--line)}.navbox div>span{background:var(--panel);padding:8px 10px;font-size:14px;color:var(--dim)}.navbox p{margin:0;padding:8px 12px}.navbox p a{white-space:nowrap}.navbox .on{color:var(--ink);font-weight:600}
+.res{list-style:none;padding:0}.res li{border-bottom:1px solid var(--line)}.res a{display:block;padding:9px 4px}.res p{margin:0;color:var(--dim);font-size:14px}
+.flash{outline:2px solid var(--acc);outline-offset:-2px;scroll-margin-top:90px}
+@media(max-width:1100px){#burger{display:block}#sbox{margin:0;flex-basis:100%;order:3}#q{width:100%!important}#sug{left:0;width:100%}
+ nav{display:none;flex-basis:100%;order:4;flex-direction:column}nav.open{display:flex;max-height:70vh;overflow:auto}.mi{flex-wrap:wrap}.mi>a{flex:1}.mi>button{padding:10px 18px;font-size:14px}
+ .drop,.mi.right .drop{position:static;box-shadow:none;width:100%;max-width:none;grid-auto-flow:row;border-radius:0}.mi:hover>.drop{display:none}.mi.open>.drop{display:grid}}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,1fr)}.navbox div{grid-template-columns:1fr}}
+#q{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 12px;font:16px Inter,sans-serif;width:220px}
 #q:focus{outline:2px solid var(--acc);outline-offset:1px}
 
 main{max-width:1240px;margin:auto;padding:24px 16px 60px}
@@ -43,15 +66,9 @@ main{max-width:1240px;margin:auto;padding:24px 16px 60px}
 
 <header><div class="bar">
   <a class="logo" href="#home">EXPEDITION <span>Wiki</span></a>
-  <nav id="nav">
-    <a href="#talents">Talents</a>
-    <a href="#classes">Classes</a>
-    <a href="#subclasses">Subclasses</a>
-    <a href="#hatsu">Hatsu</a>
-    <a href="#trades">Trades</a>
-    <a href="#more">More</a>
-  </nav>
-  <input id="q" type="search" placeholder="Search talents…" aria-label="Search the wiki">
+  <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="nav"><a href="#talents">Talents</a><a href="#classes">Classes</a><a href="#hatsu">Hatsu</a><a href="#more">All pages</a></nav>
+  <div id="sbox"><input id="q" type="search" placeholder="Search the wiki…" aria-label="Search the wiki" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug"><div id="sug" role="listbox"></div></div>
 </div></header>
 
 <style>
@@ -145,7 +162,7 @@ const STATS=['Power','Vigor','Agility','Endurance','Wisdom'];
 const AB={Power:'PWR',Vigor:'VGR',Agility:'AGL',Endurance:'END',Wisdom:'WIS'};
 const ORD={Common:0,Rare:1,Legendary:2,Exotic:3};
 
-let D=null, IMGS=new Set(), ATT={}, SITE={}, ENTRIES=[], PAGES=[], PIC={};
+let D=null, IMGS=new Set(), ATT={}, ALLATT=new Set(), ITEMS={}, INDEX=[], SITE={}, ENTRIES=[], PAGES=[], PIC={};
 const key=n=>String(n||'').trim().toLowerCase();
 const arr=v=>(Array.isArray(v)?v:v?[v]:[]).filter(Boolean);
 
@@ -188,7 +205,7 @@ function build(b){
  }
  const named=n=>b.lists.find(l=>l.name===n);
  const extras={};
- for(const n of ['Nen','Important npcs (W.I.P)','Crafting Recipes','Mobs','Clans','Fighting Styles','Factions (W.I.P)','Global Events','Map','Armor','Crafted Weapons','Crafted Armor','Crafted Accessories','Threshold talents']){
+ for(const n of ['Expedition','Nen','Important npcs (W.I.P)','Crafting Recipes','Mobs','Clans','Fighting Styles','Factions (W.I.P)','Global Events','Map','Armor','Crafted Weapons','Crafted Armor','Crafted Accessories','Threshold talents']){
   const l=named(n);if(l)extras[n]=listCards(l.id).filter(c=>!/^-+$/.test(c.name));
  }
  const KNOWN=/^(talents?\b|trade talents|striker|rouge|rogue|ronin|duelist|ashura|cloudstrider|subclass|hatsu|expedition|credits)/i;
@@ -196,7 +213,7 @@ function build(b){
  const tradeIntro={};for(const k of Object.keys(trade)){const l=named('Trade Talents-'+k.toUpperCase());const i=l&&listCards(l.id).find(c=>/^How /.test(c.name));if(i)tradeIntro[k]=i.desc}
  const info=n=>{const l=named(n);return l?listCards(l.id).filter(c=>!parse(c.desc).Category&&!/^-+$/.test(c.name.trim())):[]};
  const INFO={};for(const n of ['Striker','Rouge','Ronin','Duelist','Ashura','Cloudstrider','Subclass','Hatsu'])INFO[n]=info(n);
- return {INFO,path:Object.fromEntries(Object.entries(path).map(([k,v])=>[k,[...v.values()]])),gear,monster,neutral,apex:Object.values(apex),cls,sub,hatsu,trade,tradeIntro,extras,all};
+ return {REQ:['Striker','Rouge','Ronin','Duelist'].flatMap(n=>INFO[n].filter(c=>/class\/req/i.test(c.name))),INFO,path:Object.fromEntries(Object.entries(path).map(([k,v])=>[k,[...v.values()]])),gear,monster,neutral,apex:Object.values(apex),cls,sub,hatsu,trade,tradeIntro,extras,all};
 }
 
 const sortT=a=>[...a].sort((x,y)=>(ORD[x.Rarity]??9)-(ORD[y.Rarity]??9)||x.name.localeCompare(y.name));
@@ -210,26 +227,31 @@ function vid(u){u=String(u).trim();let m;
  return /^https?:/.test(u)?`<p><a href="${esc(u)}">${esc(u)}</a></p>`:''}
 const pic=u=>`<img class="pic" loading="lazy" src="${esc(u)}" alt="">`;
 const media=e=>arr(e.images).map(pic).join('')+md(e.text)+arr(e.videoLinks).concat(arr(e.videoFiles)).map(vid).join('');
-const entryBox=e=>`<div class="box md" style="margin:10px 0">${e.title?`<h3>${esc(e.title)}</h3>`:''}${media(e)}</div>`;
-function img(n,id){const o=arr(PIC[key(n)]?.images)[0];if(o)return `<img loading="lazy" src="${esc(o)}" alt="${esc(n)} card">`;if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:'<span>—</span>'}
-function pics(c){const id=c.id,o=PIC[key(c.name)],v=o?arr(o.videoLinks).concat(arr(o.videoFiles)).map(vid).join(''):'';if(o&&arr(o.images).length)return o.images.filter(Boolean).map(pic).join('')+v;return (ATT[id]||[]).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')+v}
+const entryBox=e=>`<div class="box md" data-a="${slug(e.title||'')}" style="margin:10px 0">${e.title?`<h3>${esc(e.title)}</h3>`:''}${media(e)}</div>`;
+function img(n,id,tree){if(IMGS.has(`${n} (${tree})`))n=`${n} (${tree})`;const o=arr(PIC[key(n)]?.images)[0];if(o)return `<img loading="lazy" src="${esc(o)}" alt="${esc(n)} card">`;if(IMGS.has(n))return `<img loading="lazy" src="images/${encodeURIComponent(n)}.png" alt="${esc(n)} card">`;const a=ATT[id];return a?`<img loading="lazy" src="images/trello/${a[0]}.webp" alt="${esc(n)} card">`:''}
+// pictures pasted inside a Trello description point at Trello; use the site's own copy
+const inText=d=>[...String(d||'').matchAll(/!\[[^\]]*\]\(https?:\/\/trello\.com\/\S*?attachments\/(\w+)[^)]*\)/g)].map(m=>m[1]);
+const fixPics=d=>String(d||'').replace(/!\[[^\]]*\]\((https?:\/\/trello\.com[^)]*)\)/g,(m,u)=>{const i=(u.match(/attachments\/(\w+)/)||[])[1];return i&&ALLATT.has(i)?`\n\n<img class="pic" loading="lazy" src="images/trello/${i}.webp" alt="">\n\n`:''}).replace(/\[([^\]]*)\]\(https?:\/\/trello\.com[^)]*\)/g,'');
+function cover(c){const o=arr(PIC[key(c.name)]?.images)[0]||arr(c.images)[0];if(o)return o;const a=(ATT[c.id]||[])[0];if(a)return `images/trello/${a}.webp`;return IMGS.has(c.name)?`images/${encodeURIComponent(c.name)}.png`:''}
+function pics(c){const id=c.id,o=PIC[key(c.name)],v=o?arr(o.videoLinks).concat(arr(o.videoFiles)).map(vid).join(''):'';if(o&&arr(o.images).length)return o.images.filter(Boolean).map(pic).join('')+v;const own=inText(c.desc);if(!(ATT[id]||[]).length&&IMGS.has(c.name))return `<img class="pic" loading="lazy" src="images/${encodeURIComponent(c.name)}.png" alt="${esc(c.name)}">`+v;return (ATT[id]||[]).filter(a=>!own.includes(a)).map(a=>`<img class="pic" loading="lazy" src="images/trello/${a}.webp" alt="">`).join('')+v}
 function medal(s){return s.replace(/\[([^\]]*)\]\((https?:\/\/medal\.tv\/[^)\s]+)(?:\s+\"[^\"]*\")?\)|(https?:\/\/medal\.tv\/[^\s)\]"<]+)/g,(m,t,u1,u2)=>{const u=u1||u2;const id=(u.match(/clips?\/([A-Za-z0-9_-]+)/)||[])[1];return id?`\n\n<div class="clip"><iframe src="https://medal.tv/clip/${id}?autoplay=0&muted=1&loop=0" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>${t&&t!==u?`<div class="cap">${esc(t)}</div>`:''}</div>\n\n`:m})}
 
 function table(rows,{withPath=false,notWith=true}={}){
  if(!rows.length)return '<p class="note">Nothing here yet.</p>';
  const anyNot=notWith&&rows.some(t=>t['Not with']);
+ const anyImg=rows.some(t=>img(t.name,t.id,t.tree));
  const anyReq=rows.some(t=>t.Requires&&t.Requires!=='None');
- return `<div class="scroll"><table class="stack sortable"><thead><tr><th>Card</th><th>Talent</th>${withPath?'<th>Path</th>':''}<th>Rarity</th>${anyReq?'<th>Requires</th>':''}<th>Effect</th>${anyNot?'<th>Not with</th>':''}</tr></thead><tbody>`+
- rows.map(t=>`<tr><td class="card">${img(t.name,t.id)}</td><td class="name">${esc(t.name)}</td>${withPath?`<td>${PATHS[t.tree]?`<a href="#path-${slug(t.tree)}">${esc(t.tree)}</a>`:esc(t.tree)}</td>`:''}<td class="${rClass(t.Rarity)}">${esc(t.Rarity||'')}</td>${anyReq?`<td>${esc(t.Requires||'')}</td>`:''}<td>${esc(t.Effect)}</td>${anyNot?`<td>${esc(t['Not with']||'—')}</td>`:''}</tr>`).join('')+'</tbody></table></div>';
+ return `<div class="scroll"><table class="stack sortable"><thead><tr>${anyImg?'<th>Card</th>':''}<th>Talent</th>${withPath?'<th>Path</th>':''}<th>Rarity</th>${anyReq?'<th>Requires</th>':''}<th>Effect</th>${anyNot?'<th>Not with</th>':''}</tr></thead><tbody>`+
+ rows.map(t=>`<tr data-a="${slug(t.name)}">${anyImg?`<td class="card">${img(t.name,t.id,t.tree)}</td>`:''}<td class="name">${esc(t.name)}</td>${withPath?`<td>${PATHS[t.tree]?`<a href="#path-${slug(t.tree)}">${esc(t.tree)}</a>`:esc(t.tree)}</td>`:''}<td class="${rClass(t.Rarity)}">${esc(t.Rarity||'')}</td>${anyReq?`<td>${esc(t.Requires||'')}</td>`:''}<td>${esc(t.Effect)}</td>${anyNot?`<td>${esc(t['Not with']||'—')}</td>`:''}</tr>`).join('')+'</tbody></table></div>';
 }
-const md=s=>window.marked?marked.parse(medal(String(s||'').replace(/https?:\/\/trello\.com\S*/g,''))):esc(s);
+const md=s=>window.marked?marked.parse(medal(fixPics(s).replace(/https?:\/\/trello\.com\S*/g,''))):esc(s);
 
 // ---------- pages ----------
 function home(){
  return `<div class="hero"><img src="${esc(SITE.banner)}" alt=""><div><h1>Expedition Wiki</h1><p>${esc(SITE.tagline)}</p></div></div>${SITE.announcement?`<div class="note md">${md(SITE.announcement)}</div>`:''}
  <div class="btns"><a class="btn" style="background:#3b8a3e" href="${esc(SITE.playUrl)}">Play the Game</a><a class="btn" style="background:#5865F2" href="${esc(SITE.discordUrl)}">Join the Discord</a></div>
  <h2>Browse</h2><div class="grid">
- ${[['talents','Talents','Every path, capstone and Exotic'],['classes','Classes','Class talent cards'],['subclasses','Subclasses','Predator, Wing and more'],['hatsu','Hatsu','Hatsu talent cards'],['trades','Trades','Fishing, Blacksmith, Gardener'],['gear','Gear Talents','Talents that roll on gear'],['monster','Monster Talents','Mob and boss talents'],['nen','Nen','How to unlock Nen and the trials'],['npcs','NPCs','Nadia, Ayame, Brannoc and more'],['crafting','Crafting','Schematics and recipes']]
+ ${[['talents','Talents','Every path, capstone and Exotic'],['classes','Classes','Class talent cards'],['subclasses','Subclasses','Predator, Wing and more'],['hatsu','Hatsu','Hatsu talent cards'],['trades','Trades','Fishing, Blacksmith, Gardener and more'],['gear','Gear Talents','Talents that roll on gear'],['monster','Monster Talents','Mob and boss talents'],['nen','Nen','How to unlock Nen and the trials'],['npcs','NPCs','Nadia, Ayame, Brannoc and more'],['crafting','Crafting','Schematics and recipes'],['x-mobs','Mobs','Every mob and where to find it'],['more','All pages','Everything on the wiki']]
   .map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><small>${s}</small></a>`).join('')}
  </div>`;
 }
@@ -255,39 +277,125 @@ function pathPage(name){
  <h1>${esc(name)} Path</h1><p class="flavor">"${esc(fl)}"</p>
  <p>The <b>${esc(name)} Path</b> uses ${esc(st.split('/').join(' and '))}.${cap?` Its capstone is <b>${esc(cap.name)}</b>`:''}${ex?` and its Exotic is <b>${esc(ex.name)}</b>`:''}.</p>
  ${cap?`<div class="note">Own 3 ${esc(name)} talents and <b>${esc(cap.name)}</b> is put into every hand until you take it.${ex?` Then <b>${esc(ex.name)}</b> can appear.`:''}</div>`:'<div class="note">Some of this path\'s talents haven\'t been documented yet.</div>'}
- <h2>Talents</h2>${table(ts)}`;
+ <h2>Talents</h2>${table(ts)}${navbox('Talent paths',[...STATS.map(s=>[s,pathLinks(p=>PATHS[p][0]===s)]),['Hybrid',pathLinks(p=>PATHS[p][0].includes('/'))],['Other',OTHERT]],'path-'+slug(name))}`;
 }
 
-function infoPage(title,intro,lists,map,kind){
- const used=new Set(),keyOf=n=>{const m=n.match(/\(([^)]+)\)\s*$/);const c=[n.trim(),m&&m[1].trim(),n.replace(/\s*\(.*$/,'').trim()].filter(Boolean);return c.find(k=>map[k]&&!used.has(k))};
- const tbl=k=>{used.add(k);return `<h4 style="margin:.8em 0 .3em">Talents</h4>${table(sortT(map[k]),{notWith:false})}`};
- const toc=[];let out='';
- for(const [ln,label] of lists){const cards=D.INFO[ln]||[];if(label){out+=`<h2 id="${kind}-${slug(label)}">${esc(label)}</h2>`;toc.push(label)}
-  for(const c of cards){const head=!c.desc.trim()&&!(ATT[c.id]||[]).length;if(head){out+=`<h3 class="tier">${esc(c.name)}</h3>`;continue}
-   const k=keyOf(c.name);
-   out+=`<div class="box md" id="${kind}-${slug(c.name)}" style="margin:10px 0"><h3>${esc(c.name)}</h3>${pics(c)}${md(c.desc)}${k?tbl(k):''}</div>`;if(!label)toc.push(c.name)}
-  if(label&&map[label]&&!used.has(label))out+=tbl(label)}
- const rest=Object.keys(map).filter(k=>!used.has(k)).sort();
- for(const k of rest){out+=`<h2 id="${kind}-${slug(k)}">${esc(k)}</h2>${table(sortT(map[k]),{notWith:false})}`;toc.push(k)}
- return `<h1>${title}</h1>${intro}<div class="chips" style="margin-bottom:10px">${toc.map(k=>`<a href="#" onclick="document.getElementById('${kind}-${slug(k)}')?.scrollIntoView();return false">${esc(k)}</a>`).join('')}</div>${out}`;
+// ---------- items: every hatsu, class, subclass and trade has its own page ----------
+const HUB={hatsu:['Hatsu','hatsu'],class:['Classes','classes'],sub:['Subclasses','subclasses'],trade:['Trades','trades']};
+const TRADES={Fishing:'Fisher',Blacksmith:'Blacksmith',Gardener:'Gardener',Miner:'Miner',Lumberjack:'Lumberjack'};
+const TRADENPC={Blacksmith:['Grimbold']};
+function buildItems(){
+ const I={hatsu:[],class:[],sub:[],trade:[]};
+ const take=(map,n)=>{const k=Object.keys(map).find(k=>key(k)===key(n));if(!k)return [];const v=map[k];delete map[k];return v};
+ const H={...D.hatsu},C={...D.cls},S={...D.sub};
+ const ents=(kind,def)=>{for(const e of ENTRIES.filter(e=>e.page===HUB[kind][1])){const it=I[kind].find(i=>key(i.title)===key(e.under)||key(i.title)===key(e.title));if(it){it.extra.push(e);continue}
+   const tiers=[...new Set(I[kind].map(i=>i.tier))],u=key(e.under);const base=I[kind].find(i=>i.list&&key(i.list)===u);
+   I[kind].push({title:e.title,tier:(u&&tiers.find(t=>key(t).startsWith(u)))||(base&&'Advanced classes')||def,entry:e,extra:[]})}};
+ let tier='';
+ for(const c of D.INFO.Hatsu){if(/\(\d+%\)\s*$/.test(c.name)){tier=c.name;continue}if(/^how to/i.test(c.name)){I.hatsuIntro=c;continue}I.hatsu.push({title:c.name,tier,card:c,extra:[]})}
+ for(const [ln,label] of [['Striker','Striker'],['Rouge','Rogue'],['Ronin','Ronin'],['Duelist','Duelist'],['Ashura','Ashura'],['Cloudstrider','Cloudstrider']]){
+  let t=/Ashura|Cloud/.test(ln)?'Advanced classes':'Base classes';
+  for(const c of D.INFO[ln]||[]){if(/class\/req/i.test(c.name)){t=/adv/i.test(c.name)?'Advanced classes':'Base classes';continue}
+   const m=c.name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);I.class.push({title:m?m[2]:c.name,trainer:m?m[1]:'',tier:t,list:label,card:c,extra:[]})}
+ }
+ I.class.sort((a,b)=>(a.tier==='Advanced classes')-(b.tier==='Advanced classes'));
+ for(const c of D.INFO.Subclass)I.sub.push({title:c.name,tier:'Subclasses',card:c,extra:[]});
+ const shin=I.sub.find(i=>/shingen/i.test(i.title));if(shin)shin.also='Wing';
+ ents('hatsu','Other');ents('class','Other');ents('sub','Subclasses');
+ for(const [k,m] of [['hatsu',H],['class',C],['sub',S]]){
+  for(const it of I[k]){it.talents=take(m,it.title);if(it.also)it.talents=it.talents.concat(take(m,it.also))}
+  for(const n of Object.keys(m))I[k].push({title:n,tier:k==='sub'?'Subclasses':'Other',extra:[],talents:m[n]});
+ }
+ for(const n of new Set([...Object.keys(TRADES),...Object.keys(D.trade)]))I.trade.push({title:n,tier:'Trades',extra:[],talents:D.trade[n]||[],intro:D.tradeIntro[n],npcs:TRADENPC[n]||[]});
+ ents('trade','Trades');
+ for(const k in HUB)for(const it of I[k]){it.kind=k;it.href=k+'-'+slug(it.title);it.talents??=[];
+  const n=(it.npcs||[]).map(npc).find(Boolean),t=it.talents.find(t=>img(t.name,t.id,t.tree));
+  it.img=(it.card&&cover(it.card))||(it.entry&&arr(it.entry.images)[0])||(n&&cover(n))||(t&&(img(t.name,t.id,t.tree).match(/src="([^"]+)"/)||[])[1])||''}
+ return I;
 }
-function groupPage(title,map,kind,intro=''){
- const keys=Object.keys(map).sort();
- return `<h1>${title}</h1>${intro}
- <div class="chips" style="margin-bottom:10px">${keys.map(k=>`<a href="#${kind}-${slug(k)}">${esc(k)}</a>`).join('')}</div>`+
- keys.map(k=>`<h2 id="${kind}-${slug(k)}">${esc(k)}</h2>${table(sortT(map[k]),{notWith:false})}`).join('');
+const npc=n=>(D.extras['Important npcs (W.I.P)']||[]).find(c=>key(c.name)===key(n));
+const tile=(h,t,sub,src)=>`<a href="#${esc(h)}"><div class="im">${src?`<img loading="lazy" src="${esc(src)}" alt="">`:`<span>${esc(t[0]||'')}</span>`}</div><div><b>${esc(t)}</b><small>${esc(sub||'')}</small></div></a>`;
+const tiersOf=k=>{const o=[];for(const i of ITEMS[k]){let g=o.find(x=>x[0]===i.tier);if(!g)o.push(g=[i.tier,[]]);g[1].push(i)}return o};
+function hub(k,intro,after=''){
+ return `<h1>${HUB[k][0]}</h1>${intro}`+tiersOf(k).map(([t,l],n,all)=>`${all.length>1?`<h2>${esc(t)}</h2>`:''}<div class="gal">${l.map(i=>tile(i.href,i.title,i.trainer&&i.trainer!==i.title?'Trainer: '+i.trainer:i.talents.length?i.talents.length+(i.talents.length===1?' talent':' talents'):k==='trade'?'No talents listed yet':'',i.img)).join('')}</div>`).join('')+after;
+}
+const navbox=(title,groups,h)=>`<div class="navbox"><b>${title}</b>${groups.map(([g,l])=>`<div><span>${esc(g)}</span><p>${l.map(([u,t])=>u===h?`<span class="on">${esc(t)}</span>`:`<a href="#${esc(u)}">${esc(t)}</a>`).join(' · ')}</p></div>`).join('')}</div>`;
+const itemGroups=k=>tiersOf(k).map(([t,l])=>[t,l.map(i=>[i.href,i.title])]);
+function cardBox(c,title=c.name){return `<div class="box md" data-a="${slug(c.name)}"><h3>${esc(title)}</h3>${pics(c)}${md(c.desc)}</div>`}
+function itemPage(i){
+ const k=i.kind,[hn,hh]=HUB[k];
+ const has=i.card&&(i.card.desc.trim()||cover(i.card));
+ let h=`<div class="crumbs"><a href="#home">Home</a> › <a href="#${hh}">${hn}</a>${i.tier&&i.tier!==hn?` › ${esc(i.tier)}`:''}</div><h1>${esc(i.title)}</h1>`;
+ if(i.intro)h+=`<div class="note md">${md(i.intro)}</div>`;
+ if(has)h+=cardBox(i.card,i.trainer?'Trainer: '+i.trainer:k==='sub'?'Passives':'Moves');
+ if(i.entry)h+=entryBox({...i.entry,title:''});
+ h+=i.extra.map(entryBox).join('');
+ if(k==='trade'){const l=[...(i.npcs||[]),'Brannoc'].map(npc).filter(Boolean);if(l.length)h+=`<h2>NPCs</h2><div class="cards">${l.map(c=>cardBox(c)).join('')}</div>`}
+ h+=`<h2>Talents</h2>${i.talents.length?(k==='trade'?'':`<p>These don't use a talent slot.</p>`)+table(sortT(i.talents),{notWith:false}):`<p class="note">No talents have been added for ${esc(i.title)} yet.</p>`}`;
+ return h+navbox(hn,itemGroups(k),i.href);
+}
+function classReq(){const seen=new Set(),out={};for(const c of D.REQ){const t=/adv/i.test(c.name)?'Advanced class requirements':'Base class requirements';for(const l of c.desc.split('\n')){const k=l.replace(/[#*\s-]/g,'');if(!k||seen.has(k))continue;seen.add(k);(out[t]??=[]).push('- '+l.replace(/^[#\s-]+/,''))}}
+ return Object.entries(out).map(([t,l])=>`<h2>${t}</h2><div class="box md">${md(l.join('\n'))}</div>`).join('')}
+
+// ---------- menus ----------
+const label=k=>k==='Expedition'?'Getting Started':k==='Important npcs (W.I.P)'?'NPCs':k.replace(/\s*\(W\.I\.P\)/,'');
+const routeOf=k=>({'Nen':'nen','Important npcs (W.I.P)':'npcs','Crafting Recipes':'crafting','Threshold talents':'threshold'}[k]||'x-'+slug(k));
+const pathLinks=f=>Object.keys(PATHS).filter(f).map(p=>['path-'+slug(p),p]);
+const OTHERT=[['neutral','Neutral'],['apex','Apex'],['gear','Gear'],['monster','Monster'],['threshold','Threshold']];
+function menus(){
+ const ex=Object.keys(D.extras),guide=['Expedition','Nen','Mercy/Wrath'],items=['Armor','Crafting Recipes','Crafted Weapons','Crafted Armor','Crafted Accessories'];
+ const L=l=>l.filter(k=>ex.includes(k)).map(k=>[routeOf(k),label(k)]);
+ const pages=PAGES.map(p=>['p-'+slug(p.title),p.title]);
+ return [
+  ['Guides',(L(guide)[0]||['more'])[0],[['',L(guide)],...(pages.length?[['More guides',pages]]:[])]],
+  ['Talents','talents',[...STATS.map(st=>[st,pathLinks(p=>PATHS[p][0]===st)]),['Hybrid',pathLinks(p=>PATHS[p][0].split('/').length===2)],['Three stats',pathLinks(p=>PATHS[p][0].split('/').length===3)],['Other',OTHERT]]],
+  ...['class','sub','hatsu','trade'].map(k=>[HUB[k][0],HUB[k][1],itemGroups(k).map(([t,l],i,a)=>[a.length>1?t:'',l])]),
+  ['World','npcs',[['',L(ex.filter(k=>!guide.includes(k)&&!items.includes(k)&&k!=='Threshold talents'))]]],
+  ['Items','x-armor',[['',L(items)]]]
+ ];
+}
+function drawNav(){
+ document.getElementById('nav').innerHTML=menus().map(([t,h,g],i)=>`<div class="mi${i>4?' right':''}"><a href="#${h}">${t}</a><button aria-label="Open ${t} menu" aria-expanded="false">▼</button><div class="drop" style="${t==='Talents'?'grid-template-columns:repeat(4,auto);grid-auto-flow:row':''}">${g.filter(x=>x[1].length).map(([n,l])=>`<div>${n?`<b>${esc(n)}</b>`:''}${l.map(([u,x])=>`<a href="#${esc(u)}">${esc(x)}</a>`).join('')}</div>`).join('')}</div></div>`).join('')
+  +PAGES.filter(p=>p.inMenu).map(p=>`<a href="#p-${slug(p.title)}">${esc(p.title)}</a>`).join('');
+}
+
+// ---------- search ----------
+const plain=s=>String(s||'').replace(/!?\[([^\]]*)\]\([^)]*\)/g,(m,t)=>/^https?:|webp|png/i.test(t)||m[0]==='!'?'':t).replace(/https?:\/\/\S+/g,'').replace(/[#*_>`\\]/g,'').replace(/\s+/g,' ').trim();
+function buildIndex(){
+ const X=[],add=(t,type,h,text='',src='')=>X.push({t,type,h,text:plain(text),src});
+ for(const k in HUB){add(HUB[k][0],'Page',HUB[k][1]);for(const i of ITEMS[k])add(i.title,{hatsu:'Hatsu',class:'Class',sub:'Subclass',trade:'Trade'}[k],i.href,(i.trainer||'')+' '+(i.also||'')+' '+(i.card?.desc||i.entry?.text||'')+' '+i.extra.map(e=>e.title+' '+(e.text||'')).join(' '),i.img)}
+ add('Talents','Page','talents',SITE.talentRules);for(const [h,t] of OTHERT)add(t+' Talents','Page',h);
+ for(const p in PATHS)add(p+' Path','Path','path-'+slug(p),PATHS[p][0]+' '+PATHS[p][1]);
+ const src=t=>(img(t.name,t.id,t.tree).match(/src="([^"]+)"/)||[])[1]||'',tl=(l,h,w)=>l.forEach(t=>add(t.name,w,h+'~'+slug(t.name),t.Effect+' '+(t.Requires||''),src(t)));
+ for(const p in D.path)tl(D.path[p],'path-'+slug(p),p+' talent');
+ for(const k in HUB)for(const i of ITEMS[k])tl(i.talents,i.href,i.title+' talent');
+ tl(D.neutral,'neutral','Neutral talent');tl(D.apex,'apex','Apex talent');tl(D.monster,'monster','Monster talent');tl(D.gear,'gear','Gear talent');
+ for(const k in D.extras){add(label(k),'Page',routeOf(k));for(const c of D.extras[k])if(!/^-*$/.test(c.name.trim()))add(c.name,label(k),routeOf(k)+'~'+slug(c.name),c.desc,cover(c))}
+ for(const e of ENTRIES)if(!Object.values(HUB).some(h=>h[1]===e.page))add(e.title,'Card',e.page+'~'+slug(e.title),e.text,arr(e.images)[0]);
+ for(const p of PAGES){const h='p-'+slug(p.title);add(p.title,'Page',h,p.text,arr(p.images)[0]);for(const c of arr(p.cards))add(c.title||'',p.title,h+'~'+slug(c.title||''),c.text,arr(c.images)[0])}
+ return X;
+}
+function find(q){
+ q=q.trim().toLowerCase();if(!q)return [];const w=q.split(/\s+/);
+ return INDEX.map(x=>{const t=x.t.toLowerCase(),all=t+' '+x.type.toLowerCase()+' '+x.text.toLowerCase();
+  let s=t===q?100:t.startsWith(q)?60:t.split(/[\s'(-]+/).some(a=>a.startsWith(q))?40:t.includes(q)?25:w.every(a=>t.includes(a))?20:w.every(a=>all.includes(a))?5:0;
+  if(s&&!/talent$/.test(x.type))s+=4;return [s,x]}).filter(a=>a[0]).sort((a,b)=>b[0]-a[0]||a[1].t.localeCompare(b[1].t)).map(a=>a[1]);
+}
+function search(q){
+ const r=find(q),g={};for(const x of r){const k=/talent$/.test(x.type)?'Talents':'Pages and cards';(g[k]??=[]).push(x)}
+ const snip=x=>{const i=x.text.toLowerCase().indexOf(q.toLowerCase());const a=Math.max(0,i-50);return (a?'…':'')+x.text.slice(a,a+150)+(x.text.length>a+150?'…':'')};
+ return `<h1>Search: “${esc(q)}”</h1><p>${r.length} result${r.length===1?'':'s'}</p>`+['Pages and cards','Talents'].filter(k=>g[k]).map(k=>`<h2>${k}</h2><ul class="res">${g[k].map(x=>`<li><a href="#${esc(x.h)}"><b>${esc(x.t)}</b> <small>${esc(x.type)}</small><p>${esc(snip(x))}</p></a></li>`).join('')}</ul>`).join('')||'<p class="note">Nothing found. Try a shorter word.</p>';
 }
 
 function listPage(title,rows,intro='',opts={}){return `<div class="crumbs"><a href="#talents">Talents</a></div><h1>${title}</h1>${intro}${table(sortT(rows),opts)}`}
 
 function mdPage(title,cards,intro=''){
  if(!cards||!cards.length)return `<h1>${title}</h1><p class="note">Nothing here yet.</p>`;
- return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`<div class="box md"><h3>${esc(c.name)}</h3>${pics(c)}${md(c.desc)}</div>`).join('')}</div>`;
+ return `<h1>${title}</h1>${intro}<div class="cards">${cards.map(c=>`${cardBox(c)}`).join('')}</div>`;
 }
 
 function more(){
- const ex=Object.keys(D.extras).filter(k=>!['Nen','Important npcs (W.I.P)','Crafting Recipes','Threshold talents'].includes(k));
- return `<h1>More</h1><div class="grid">${[['nen','Nen'],['npcs','NPCs'],['crafting','Crafting']].concat(ex.map(k=>['x-'+slug(k),k.replace(/\s*\(W\.I\.P\)/,'')]),PAGES.map(p=>['p-'+slug(p.title),p.title])).map(([h,t])=>`<a class="tile" href="#${h}"><b>${esc(t)}</b></a>`).join('')}</div>`;
+ return `<h1>All pages</h1>`+menus().map(([t,h,g])=>`<h2><a href="#${h}">${t}</a></h2>${g.filter(x=>x[1].length).map(([n,l])=>`<p>${n?`<b>${esc(n)}:</b> `:''}${l.map(([u,x])=>`<a href="#${esc(u)}">${esc(x)}</a>`).join(' · ')}</p>`).join('')}`).join('');
 }
 
 // lay clips out as a grid of small cards, each with its own text
@@ -316,6 +424,7 @@ function compact(root){
 }
 // cards added by admins: under a heading if one is given, otherwise with the page's other cards
 function addEntries(root,h){
+ if(Object.values(HUB).some(x=>x[1]===h))return;
  for(const e of ENTRIES.filter(e=>e.page===h)){
   const t=document.createElement('div');t.innerHTML=entryBox(e);const box=t.firstChild;const u=key(e.under);
   const heads=[...root.querySelectorAll('h2,h3.tier,.box>h3')];
@@ -323,34 +432,28 @@ function addEntries(root,h){
   const cards=root.querySelector(':scope>.cards');
   if(at){at=at.closest('.box')||at;const stop=at.tagName==='H2'?'h2':'h2,h3.tier';const inGrid=at.parentElement!==root;while(!inGrid&&at.nextElementSibling&&!at.nextElementSibling.matches(stop)&&!(at.nextElementSibling.querySelector(':scope>h3')&&/^[^(]*\(\d+%\)/.test(at.nextElementSibling.querySelector(':scope>h3').textContent)))at=at.nextElementSibling;at.after(box)}
   else if(cards)cards.append(box);else root.append(box);
-  const chips=['hatsu','classes','subclasses'].includes(h)&&root.querySelector('.chips');
-  if(chips&&e.title){const a=document.createElement('a');a.href='#';a.textContent=e.title;a.onclick=()=>{box.scrollIntoView();return false};chips.append(a)}
  }
-}
-
-function search(q){
- q=q.toLowerCase();const seen=new Set();
- const hits=D.all.filter(t=>t.list!=='Talents-GEAR'&&(t.name+' '+t.Effect+' '+t.tree).toLowerCase().includes(q)&&!seen.has(t.name+t.tree)&&seen.add(t.name+t.tree));
- return `<h1>Search: “${esc(q)}”</h1><p>${hits.length} talent${hits.length===1?'':'s'}</p>${table(sortT(hits),{withPath:true})}${(x=>x.length?`<h2>Other pages</h2><div class="grid">${x.map(([l,t])=>`<a class="tile" href="#${esc(l)}"><b>${esc(t)}</b></a>`).join('')}</div>`:'')(ENTRIES.map(e=>[e.page,e.title,e.text]).concat(PAGES.map(p=>['p-'+slug(p.title),p.title,(p.text||'')+arr(p.cards).map(c=>c.title+' '+(c.text||'')).join(' ')])).filter(x=>(x[1]+' '+(x[2]||'')).toLowerCase().includes(q)))}`;
 }
 
 function route(){
  if(!D)return;
- const h=decodeURIComponent(location.hash.slice(1))||'home';
+ const full=decodeURIComponent(location.hash.slice(1))||'home',isQ=full.startsWith('search-');const [h,at]=isQ?[full]:full.split('~');
+ const item=Object.keys(HUB).flatMap(k=>ITEMS[k]).find(i=>i.href===h);
  let html;
  const pathName=Object.keys(PATHS).find(p=>'path-'+slug(p)===h);
  const extra=Object.keys(D.extras).find(k=>'x-'+slug(k)===h);
  const own=PAGES.find(p=>'p-'+slug(p.title)===h);
  if(pathName)html=pathPage(pathName);
  else if(own)html=`<h1>${esc(own.title)}</h1><div class="box md">${media(own)}</div>${arr(own.cards).map(entryBox).join('')}`;
- else if(extra)html=mdPage(extra.replace(/\s*\(W\.I\.P\)/,''),D.extras[extra]);
- else if(h.startsWith('search-'))html=search(h.slice(7).replace(/-/g,' '));
+ else if(extra)html=mdPage(label(extra),D.extras[extra]);
+ else if(item)html=itemPage(item);
+ else if(isQ)html=search(h.slice(7));
  else switch(h){
   case 'talents':html=talentsHub();break;
-  case 'classes':html=infoPage('Classes','<p>Class cards are free: they don\'t use a talent slot, and only work while you have that class.</p>',[['Striker','Striker'],['Rouge','Rogue'],['Ronin','Ronin'],['Duelist','Duelist'],['Ashura','Ashura'],['Cloudstrider','Cloudstrider']],D.cls,'class');break;
-  case 'subclasses':html=infoPage('Subclasses','<p>Subclass cards are free and only work while you have that subclass.</p>',[['Subclass','']],D.sub,'sub');break;
-  case 'hatsu':html=infoPage('Hatsu','<p>Hatsu talents upgrade one hatsu. They don\'t use a talent slot.</p>',[['Hatsu','']],D.hatsu,'hatsu');break;
-  case 'trades':html=groupPage('Trades',D.trade,'trade','<p>Pick a trade from <b>Brannoc</b>, the Toolwright. He gives you the tools you need to earn talents for it.</p>'+Object.entries(D.tradeIntro).map(([k,v])=>`<div class="note"><b>${esc(k)}:</b> ${esc(v.split('\n')[0])}</div>`).join(''));break;
+  case 'classes':html=hub('class','<p>Pick a class to see its trainer, moves and talents.</p>',classReq());break;
+  case 'subclasses':html=hub('sub','<p>Pick a subclass to see its passives and talents.</p>');break;
+  case 'hatsu':html=hub('hatsu',`<p>Pick a hatsu to see its moves and talents.</p>${ITEMS.hatsuIntro?cardBox(ITEMS.hatsuIntro):''}`);break;
+  case 'trades':html=hub('trade','<p>Pick a trade from <a href="#npcs~brannoc">Brannoc</a>, the Toolwright. He gives you the tools you need to earn talents for it.</p>');break;
   case 'gear':html=listPage('Gear Talents',D.gear,'<p>Gear can roll a talent. It is active while you wear the gear. Some gear versions are slightly weaker than the normal talent.</p>');break;
   case 'monster':html=listPage('Monster Talents',D.monster,'<p>Talents that only work against mobs, bosses, or outlaws, or that help you farm.</p>');break;
   case 'neutral':html=listPage('Neutral Talents',D.neutral,'<p>Neutral talents need no stats and belong to no path.</p>');break;
@@ -364,7 +467,10 @@ function route(){
  }
  const root=document.createElement('div');root.innerHTML=html;addEntries(root,h);compact(root);root.insertAdjacentHTML('beforeend',`<p class="status">Live from Trello · loaded ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p>`);app.replaceChildren(...root.childNodes);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
- window.scrollTo(0,0);
+ document.title=(document.querySelector('#app h1')?.textContent||'Expedition Wiki')+(h==='home'?'':' | Expedition Wiki');
+ closeMenus();window.scrollTo(0,0);
+ const el=at&&[...app.querySelectorAll('[data-a]')].find(x=>x.dataset.a===at);
+ if(el){el.classList.add('flash');const go=()=>el.scrollIntoView({block:'center'});go();setTimeout(go,500)}
 }
 
 // sortable tables + zoom
@@ -378,8 +484,21 @@ document.addEventListener('click',e=>{
  if(im){z.querySelector('img').src=im.src;z.style.display='grid';return}
  if(e.target.closest('#zoom'))z.style.display='none';
 });
-const q=document.getElementById('q');let tmr;
-q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=q.value.trim();location.hash=v?'search-'+v.replace(/\s+/g,'-'):'talents'},250)});
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+function closeMenus(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');nav.querySelectorAll('.mi.open').forEach(m=>{m.classList.remove('open');m.querySelector('button').setAttribute('aria-expanded','false')});document.activeElement?.closest?.('#nav')&&document.activeElement.blur()}
+burger.onclick=()=>burger.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.addEventListener('click',e=>{const b=e.target.closest('.mi>button');if(b){const m=b.parentNode,o=!m.classList.contains('open');nav.querySelectorAll('.mi.open').forEach(x=>x!==m&&x.classList.remove('open'));m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}else if(e.target.closest('a')&&e.target.closest('a').getAttribute('href')===location.hash)closeMenus()});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenus();if(!e.target.closest('#sbox'))hideSug()});
+const q=document.getElementById('q'),sug=document.getElementById('sug');let sel=-1;
+function hideSug(){sug.style.display='none';q.setAttribute('aria-expanded','false');sel=-1}
+const goto=v=>{hideSug();q.blur();if(v)location.hash='search-'+encodeURIComponent(v)};
+q.addEventListener('input',()=>{const v=q.value.trim();if(!v||!D)return hideSug();const r=find(v);sel=-1;
+ sug.innerHTML=r.slice(0,8).map(x=>`<a role="option" href="#${esc(x.h)}">${x.src?`<img src="${esc(x.src)}" alt="">`:'<i></i>'}<span>${esc(x.t)}</span><small>${esc(x.type)}</small></a>`).join('')+`<a class="all" href="#search-${encodeURIComponent(v)}">${r.length?`See all results (${r.length})`:'Nothing found'}</a>`;sug.style.display='block';q.setAttribute('aria-expanded','true')});
+q.addEventListener('focus',()=>q.value.trim()&&q.dispatchEvent(new Event('input')));
+sug.addEventListener('click',e=>{if(e.target.closest('a')){hideSug();q.value=''}});
+q.addEventListener('keydown',e=>{const l=[...sug.querySelectorAll('a')];if(e.key==='Escape')return hideSug();
+ if(/^Arrow(Up|Down)$/.test(e.key)&&l.length){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l.forEach((a,i)=>a.classList.toggle('sel',i===sel));l[sel].scrollIntoView({block:'nearest'})}
+ if(e.key==='Enter'){e.preventDefault();if(sel>=0&&l[sel]){location.hash=l[sel].getAttribute('href');hideSug();q.value='';q.blur()}else goto(q.value.trim())}});
 addEventListener('hashchange',route);
 
 Promise.all([
@@ -389,10 +508,9 @@ Promise.all([
  ...['site','paths','entries','pictures','pages','talents'].map(f=>fetch(`content/${f}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))
 ]).then(([b,imgs,att,site,paths,entries,pictures,pages,talents])=>{
  SITE=site||{};ENTRIES=arr(entries);PAGES=arr(pages).filter(p=>p.title);
- for(const p of PAGES)if(p.inMenu)document.getElementById('nav')?.insertAdjacentHTML('beforeend',`<a href="#p-${slug(p.title)}">${esc(p.title)}</a>`);
  for(const x of arr(pictures))if(x.card)PIC[key(x.card)]=x;
  if(arr(paths).length)PATHS=Object.fromEntries(paths.filter(p=>p.name).map(p=>[p.name,[arr(p.stats).join('/'),p.flavor||'']]));
- IMGS=new Set(imgs);ATT=att;addTalents(b,arr(talents).filter(t=>t.name&&t.effect));D=build(b);route()})
+ IMGS=new Set(imgs);ATT=att;ALLATT=new Set(Object.values(att).flat());addTalents(b,arr(talents).filter(t=>t.name&&t.effect));D=build(b);ITEMS=buildItems();INDEX=buildIndex();drawNav();route()})
  .catch(err=>{app.innerHTML=`<h1>Couldn't load the wiki</h1><p class="note">The data comes from the EXPEDITION Trello and it didn't load (${esc(err.message)}). Try refreshing.</p>`});
 }
 </script>
