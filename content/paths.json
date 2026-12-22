@@ -4,70 +4,70 @@
     "stats": [
       "Power"
     ],
-    "flavor": "I want to break any guard in front of me."
+    "flavor": "Posture damage and guard breaking"
   },
   {
     "name": "Warpath",
     "stats": [
       "Power"
     ],
-    "flavor": "I want every knockdown to fuel the next."
+    "flavor": "Bonuses for knocking people"
   },
   {
     "name": "Bulwark",
     "stats": [
       "Vigor"
     ],
-    "flavor": "I want to be the wall they break on."
+    "flavor": "Blocking"
   },
   {
     "name": "Unbroken",
     "stats": [
       "Vigor"
     ],
-    "flavor": "I want to be too stubborn to fall."
+    "flavor": "Max health and surviving at low HP"
   },
   {
     "name": "Tempest",
     "stats": [
       "Agility"
     ],
-    "flavor": "I want to never be where they swing."
+    "flavor": "Movement speed and dodging"
   },
   {
     "name": "Razor",
     "stats": [
       "Agility"
     ],
-    "flavor": "I want to win with a thousand small cuts."
+    "flavor": "Bleed and fast hits"
   },
   {
     "name": "Marathon",
     "stats": [
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "Stamina regen and cheaper skills"
   },
   {
     "name": "Attrition",
     "stats": [
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "Long fights and draining stamina"
   },
   {
     "name": "Aura",
     "stats": [
       "Wisdom"
     ],
-    "flavor": "I want to spend my aura like a weapon."
+    "flavor": "Nen regen and Nen drain"
   },
   {
     "name": "Hex",
     "stats": [
       "Wisdom"
     ],
-    "flavor": "I want those I fight to feel my ailments."
+    "flavor": "Poison and other status effects"
   },
   {
     "name": "Warlord",
@@ -75,7 +75,7 @@
       "Power",
       "Vigor"
     ],
-    "flavor": "I want to trade blows and win the trade."
+    "flavor": "More damage after taking hits"
   },
   {
     "name": "Reaper",
@@ -83,7 +83,7 @@
       "Power",
       "Agility"
     ],
-    "flavor": "I want to pick off the weak and finish the hurt."
+    "flavor": "More damage to low HP targets"
   },
   {
     "name": "Berserker",
@@ -91,7 +91,7 @@
       "Power",
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "More damage at low HP"
   },
   {
     "name": "Aura Fist",
@@ -99,7 +99,7 @@
       "Power",
       "Wisdom"
     ],
-    "flavor": "I want aura behind every punch."
+    "flavor": "More damage while Nen is on"
   },
   {
     "name": "Cinder",
@@ -107,7 +107,7 @@
       "Power",
       "Wisdom"
     ],
-    "flavor": "I want to push my aura until it burns."
+    "flavor": "Burn damage"
   },
   {
     "name": "Counter",
@@ -115,7 +115,7 @@
       "Vigor",
       "Agility"
     ],
-    "flavor": "I want their mistakes to become my openings."
+    "flavor": "Parrying"
   },
   {
     "name": "Juggernaut",
@@ -123,7 +123,7 @@
       "Vigor",
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "Max posture and taking less damage"
   },
   {
     "name": "Monk",
@@ -131,7 +131,7 @@
       "Vigor",
       "Wisdom"
     ],
-    "flavor": "I want a calm body and an iron mind."
+    "flavor": "Less damage taken while Nen is on"
   },
   {
     "name": "Rime",
@@ -139,7 +139,7 @@
       "Vigor",
       "Wisdom"
     ],
-    "flavor": "I want to still my aura until it freezes."
+    "flavor": "Freezing"
   },
   {
     "name": "Skirmisher",
@@ -147,7 +147,7 @@
       "Agility",
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "Running and air attacks"
   },
   {
     "name": "Trickster",
@@ -155,7 +155,7 @@
       "Agility",
       "Wisdom"
     ],
-    "flavor": "I want them to wonder if it was me or a shadow."
+    "flavor": "Shrugging off hits and disorienting"
   },
   {
     "name": "Wildsman",
@@ -163,7 +163,7 @@
       "Endurance",
       "Wisdom"
     ],
-    "flavor": ""
+    "flavor": "More damage to mobs"
   },
   {
     "name": "Titan",
@@ -172,7 +172,7 @@
       "Vigor",
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "Heavy attacks and max health"
   },
   {
     "name": "Phantom Blade",
@@ -181,7 +181,7 @@
       "Agility",
       "Wisdom"
     ],
-    "flavor": "I want to strike from the dark."
+    "flavor": "First hits, marks and night damage"
   },
   {
     "name": "Vanguard",
@@ -190,7 +190,7 @@
       "Agility",
       "Endurance"
     ],
-    "flavor": ""
+    "flavor": "Blocking and defense while moving"
   },
   {
     "name": "Windwalker",
@@ -199,7 +199,7 @@
       "Endurance",
       "Wisdom"
     ],
-    "flavor": ""
+    "flavor": "Air combat"
   },
   {
     "name": "Ascetic",
@@ -208,6 +208,6 @@
       "Vigor",
       "Wisdom"
     ],
-    "flavor": "I want discipline in body and in aura."
+    "flavor": "Barriers and tankiness with Nen on"
   }
 ]
